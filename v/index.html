@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FdOWSx3upFZiS16fgsgEOt7TGP35qnH0cROJlVOne60='; style-src 'sha256-Nkf9QYaIPzRTFMMc0nf4nZHEx9+BoayGl++EmaxQulE='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#174536">
+<title>Document verification | Euro Agri Trading</title>
+<style>
+:root{color-scheme:light;--green:#164b38;--forest:#18382c;--sub:#4c5c53;--line:#c8d3c8;--paper:#fcfcf8;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f1f3eb;color:#172e24;font:16px/1.53 var(--ui)}
+header{border-top:5px solid var(--green);border-bottom:1px solid var(--line);background:var(--paper)}
+header div{max-width:51rem;margin:auto;padding:1.15rem clamp(1.2rem,4vw,2.1rem);color:var(--green);font-weight:750;letter-spacing:-.02em}
+main{max-width:51rem;margin:clamp(2rem,8vh,6rem) auto;padding:0 clamp(1.2rem,4vw,2.1rem)}
+article{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 50px #1e392209;padding:clamp(1.4rem,4vw,3rem)}
+h1{font:500 clamp(2.15rem,6.6vw,3.8rem)/1.07 Georgia,"Times New Roman",serif;color:var(--forest);letter-spacing:-.045em;margin:0 0 .85rem}
+p{margin:.5rem 0;color:var(--sub)}
+.intro{max-width:39rem}
+#scope{border-top:1px solid var(--line);margin:1.6rem 0 1.15rem;padding-top:1.05rem;font-size:.95rem;color:var(--forest)}
+#ref{display:none;overflow-wrap:anywhere;letter-spacing:.04em}
+#ref.active{display:inline}
+button{border:1px solid var(--green);border-radius:.3rem;background:var(--green);color:white;padding:.72rem 1.1rem;font:650 1rem/1.35 var(--ui);cursor:pointer}
+button:hover{background:#0d3829}
+button:focus-visible,summary:focus-visible{outline:3px solid #1977a3;outline-offset:3px}
+button:disabled{background:#78857b;cursor:default;border-color:transparent}
+#result{margin-top:1.25rem;border-inline-start:4px solid var(--line);padding:.15rem .85rem}
+#result[data-tone="good"]{border-color:#227443}
+#result[data-tone="bad"]{border-color:#af4129}
+#result h2{color:var(--forest);font-size:1.05rem;margin:0}
+#result p{margin:.18rem 0;font-size:.94rem}
+details{margin-top:1rem}
+summary{cursor:pointer;color:var(--green);font-size:.875rem}
+code{font: .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+[hidden]{display:none!important}
+noscript{display:block;color:#9b301d;margin-top:1rem}
+@media (max-width:520px){header div{padding-block:.85rem}main{margin-top:1.5rem}article{padding:1.25rem}h1{font-size:2.4rem}}
+
+.record{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem 1.4rem;margin:1.25rem 0 1.7rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.05rem 0}
+.record dt{margin:0 0 .25rem;color:var(--sub);font-size:.875rem}
+.record dd{margin:0;color:var(--forest);font-weight:650;overflow-wrap:anywhere}
+.record .status-row{grid-column:1/-1}
+#record-id,#record-copy{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem}
+#record-state{font-size:1.25rem}#record-state[data-tone="bad"]{color:#953121}
+#record-state[data-tone="good"]{color:#17643c}
+.ar{font-family:var(--ui);font-weight:400}
+@media (max-width:520px){.record{grid-template-columns:1fr}}
+
+.intro{margin:1rem 0}.record + .intro{margin-top:0}
+</style>
+</head>
+<body>
+<header><div>Euro Agri Trading s.r.o.</div></header>
+<main><article>
+<h1>Document verification</h1>
+<p id="scope-text">Scan the document code or check a PDF on this device.</p>
+<dl class="record" id="record" hidden>
+  <div class="status-row"><dt>Status / <span lang="ar" dir="rtl">الحالة</span></dt><dd id="record-state"></dd></div>
+  <div><dt>Document ID / <span lang="ar" dir="rtl">رقم المستند</span></dt><dd id="record-id"></dd></div>
+  <div><dt>Copy / <span lang="ar" dir="rtl">رقم النسخة</span></dt><dd id="record-copy"></dd></div>
+</dl>
+<p class="intro" id="privacy">For an exact file check, select your original PDF. It stays on this device.</p>
+<button type="button" id="choose" disabled>Choose PDF to verify</button>
+<input hidden id="pdf" type="file" accept=".pdf,application/pdf">
+<div id="result" aria-live="polite" aria-atomic="true" hidden>
+<h2 id="status"></h2><p id="description"></p>
+</div>
+<details id="details" hidden><summary>Show file fingerprint (SHA-256)</summary><code id="fingerprint"></code></details>
+<noscript>Enable JavaScript to see the document record and check your PDF.</noscript>
+</article></main>
+<script>
+'use strict';
+const records = Object.freeze({"57np4tgunw3vd5or":{"copy":"R03-01","id":"EAT-EG-DAP-030-AR","sha256":"2cfa614263919a61b1273bceac759253f2943d1eb0aa3cf2f8b46ce42a0e71ee","state":"review"},"ajcoj2yh255mp3hx":{"copy":"R03-01","id":"EAT-EG-DAP-030-JGS","sha256":"578e434c517f5c18792ff912cb0ddbf6586391370898dc622379ea4cb61c01d6","state":"review"},"bphqstlz7wblz4j5":{"copy":"R03-02","id":"EAT-EG-DAP-030-AR","sha256":"d00e98ed31c5a79219bd9e7101700b31c1dced692a5a2fde43d3367266b0930e","state":"review"},"irbjreuj77rvjhz3":{"copy":"R03-02","id":"EAT-EG-DAP-030-JGS","sha256":"672f95a60abc625c53159a1c107d62aa4550ce9903184e1e8aca7a88ca4d9e5c","state":"review"},"ltbcckfavl4k3ldj":{"copy":"R03-01","id":"EAT-EG-DAP-030-SCU","sha256":"a6337590d3fdf8e79a4a8fff5025515fd86b27f80bde57eb8a8eacc5664d3b2e","state":"review"},"un6lxpmk7zl5k66t":{"copy":"R03-02","id":"EAT-EG-DAP-030-SCU","sha256":"0c04e870ba4b7916f2b15980570e3458e494b728c671033a6d2b9a6674f122ee","state":"review"}});
+const select = id => document.getElementById(id);
+const result = select('result');
+const choose = select('choose');
+const input = select('pdf');
+let request = 0;
+let scoped = '';
+function show(tone, label, description) {
+  result.dataset.tone = tone;
+  select('status').textContent = label;
+  select('description').textContent = description;
+  result.hidden = false;
+}
+const states = Object.freeze({
+  review: ['For review / للمراجعة','neutral'],
+  approved: ['Approved / معتمد','good'],
+  revoked: ['Revoked / ملغى','bad']
+});
+function displayRecord(entry) {
+  select('record-id').textContent = entry.id;
+  select('record-copy').textContent = entry.copy;
+  select('record-state').textContent = states[entry.state][0];
+  select('record-state').dataset.tone = states[entry.state][1];
+  select('record').hidden = false;
+}
+function reset() {
+  request++;
+  scoped = location.hash.slice(1);
+  input.value = '';
+  select('fingerprint').textContent = '';
+  select('details').hidden = true;
+  select('details').open = false;
+  select('record').hidden = true;
+  select('privacy').hidden = false;
+  result.hidden = true;
+  choose.disabled = true;
+  if (scoped && !Object.hasOwn(records, scoped)) {
+    select('scope-text').textContent = 'Unknown reference / مرجع غير معروف';
+    select('privacy').hidden = true;
+    show('bad', 'Reference not recognised', 'Check that you opened the complete link supplied with the document.');
+    return;
+  }
+  if (scoped) {
+    displayRecord(records[scoped]);
+    select('scope-text').textContent = 'Registered document / مستند مسجّل';
+  } else {
+    select('scope-text').textContent = 'Scan the document code or check a PDF on this device.';
+  }
+  if (!globalThis.crypto || !globalThis.crypto.subtle) {
+    show('bad', 'File check unavailable', 'For the optional file comparison, use a current browser over HTTPS or open the trusted standalone copy locally.');
+    return;
+  }
+  choose.disabled = false;
+}
+async function check(file) {
+  if (!file || choose.disabled) return;
+  const sequence = ++request;
+  const target = scoped;
+  if (!target) select('record').hidden = true;
+  select('details').hidden = true;
+  select('details').open = false;
+  select('fingerprint').textContent = '';
+  show('neutral', 'Checking PDF…', 'Calculating the fingerprint on this device.');
+  try {
+    const lead = await file.slice(0, 1024).arrayBuffer();
+    if (sequence !== request) return;
+    if (!new TextDecoder('latin1').decode(lead).includes('%PDF-')) {
+      show('bad', 'Select a PDF file', 'Choose the original PDF file to run the check.');
+      return;
+    }
+    const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+    if (sequence !== request) return;
+    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    const candidate = target ? records[target] : Object.values(records).find(entry => entry.sha256 === hex);
+    select('fingerprint').textContent = hex;
+    select('details').hidden = false;
+    if (candidate && candidate.sha256 === hex) {
+      displayRecord(candidate);
+      const revoked = candidate.state === 'revoked';
+      show(revoked ? 'bad' : 'good', 'Exact file match / الملف مطابق',
+        revoked ? 'These bytes match the recorded copy. Its status is revoked.' : 'Every byte matches the recorded PDF. The document status is shown above.');
+    } else {
+      show('bad', 'File does not match / الملف غير مطابق', target ? 'This PDF does not match the recorded copy for this reference.' : 'This PDF does not match a copy recorded here.');
+    }
+  } catch {
+    if (sequence === request) show('bad', 'Could not read the file', 'Open the original PDF from your device and try again.');
+  }
+}
+choose.addEventListener('click', () => { input.value = ''; input.click(); });
+input.addEventListener('change', () => check(input.files[0]));
+window.addEventListener('hashchange', reset);
+reset();
+</script>
+</body>
+</html>
