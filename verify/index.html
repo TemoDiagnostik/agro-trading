@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E0PE0b/3LRDsncfcntixBotDYRExQ5bkX2gdAbZQsJU='; style-src 'sha256-4N5CuihPrPcChWjxqCi21Wd9wPKFXJ+ecX0pcaVk01U='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#184c3b">
+<title>Page verification | Euro Agri Trading</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+:root{color-scheme:light;--green:#184c3b;--ink:#163c31;--sub:#475e55;--line:#d5ded7;--gold:#785d32}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f6f5f0;color:var(--ink);font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fff;border-top:5px solid var(--green);border-bottom:1px solid var(--line)}
+.bar{margin:auto;max-width:49rem;display:flex;align-items:center;gap:.7rem;padding:.92rem 1.15rem}
+.bar strong{font-size:clamp(.88rem,3.8vw,1.12rem);line-height:1.28;color:var(--green)}
+.bar img{flex:none}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:.45rem;border:1px solid var(--green);color:white;background:var(--green);padding:.68rem 1.25rem;font-weight:650}
+button:hover{background:#103c2c}
+button:focus-visible{outline:3px solid #aa792e;outline-offset:3px}
+#language{margin-inline-start:auto;flex:none;background:white;color:var(--green);font-size:.92rem;padding:.45rem .8rem;border-color:var(--line)}
+#language:hover{border-color:var(--green)}
+main{max-width:43rem;margin:clamp(1.25rem,5vh,4rem) auto 2rem;padding:0 1rem}
+article{background:white;border:1px solid var(--line);border-radius:1rem;overflow:hidden;box-shadow:0 10px 30px #21373308}
+section{padding:clamp(1.2rem,4.7vw,2.1rem)}
+#fileSection{border-top:1px solid var(--line);background:#fafbf8}
+h1,h2,p,dl,dd{margin:0}
+h1{font:500 clamp(1.8rem,6.8vw,2.7rem)/1.16 Georgia,serif;letter-spacing:-.03em}
+html[dir=rtl] h1{font:700 1.7rem/1.5 system-ui;letter-spacing:normal}
+h2{font-size:1.14rem}
+p{color:var(--sub);margin-top:.55rem}
+.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--gold);margin:0 0 .65rem}
+html[dir=rtl] .eyebrow{letter-spacing:0;font-size:.95rem}
+#state{display:flex;align-items:center;gap:.65rem}
+#state[data-tone=bad],#checkResult[data-tone=bad]{color:#8f2f28}
+#mark{width:2.1rem;height:2.1rem;flex:none;background:#dff2e7;border-radius:50%;padding:.4rem;color:#116541}
+dl{margin-top:1.1rem}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.16rem 1rem;padding:.67rem 0;border-top:1px solid var(--line)}
+dt{color:var(--sub);font-size:.94rem}
+dd{font-weight:650;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums}
+#fingerprint{font:650 1.06rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.025em}
+#note{background:#f1f5f0;border-inline-start:3px solid #a7bcaa;padding:.76rem .94rem;font-size:.94rem}
+#choose{margin-top:.95rem}
+#checkResult{margin-top:.75rem;color:#126349;font-weight:650}
+footer{padding:1.1rem .2rem;color:var(--sub);text-align:center;font-size:.86rem}
+@media(max-width:420px){.bar{padding:.68rem .88rem;gap:.5rem}.bar img{width:42px;height:42px}main{padding:0 .72rem}#choose{width:100%}#mark{width:1.8rem;height:1.8rem}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="/logo-email.png" width="54" height="54" alt="">
+<strong dir="ltr">Euro Agri Trading s.r.o.</strong>
+<button id="language" type="button" lang="ar" hidden>العربية</button>
+</div></header>
+<main>
+<article>
+<section aria-labelledby="title" aria-live="polite">
+<p class="eyebrow" id="label">Document verification</p>
+<div id="state">
+<svg id="mark" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+<h1 id="title">Page reference</h1>
+</div>
+<p id="message">Scan the QR code on the document or tap it in the PDF.</p>
+<noscript><p>Enable JavaScript in your browser to check this reference.</p></noscript>
+<div id="record" hidden>
+<dl>
+<div><dt id="contractLabel"></dt><dd id="contract" dir="ltr"></dd></div>
+<div><dt id="pageLabel"></dt><dd id="page"></dd></div>
+<div><dt id="revisionLabel"></dt><dd id="revision"></dd></div>
+<div><dt id="fingerLabel"></dt><dd id="fingerprint" dir="ltr"></dd></div>
+</dl>
+<p id="note"></p>
+</div>
+</section>
+<section id="fileSection" hidden aria-labelledby="fileTitle">
+<h2 id="fileTitle"></h2>
+<p id="help"></p>
+<button type="button" id="choose"></button>
+<input type="file" id="pdf" accept="application/pdf,.pdf" hidden>
+<p id="checkResult" role="status" hidden></p>
+</section>
+</article>
+<footer dir="ltr">Euro Agri Trading s.r.o. &nbsp;·&nbsp; euroagritrading.eu</footer>
+</main>
+<script>
+'use strict';
+// Each QR carries an independent random reference in the URL fragment.
+// Only encrypted, individually authenticated page records belong in this file.
+const registry = Object.freeze({
+  "H78faqvG7Z+XvHaSVXMWFBliwJ5oCOsYYioQ4tQnTc0=": "68vj79C9QWvNTXPBgAEVcveerZAf4mlllOfs0MujALbjjkGAaq8/pwPjeCZN6SQOTCAFQ4IWv/6Y2h0N7m6MEcCD592hUg7mNUAG4ml1dw78mv/eBNKcrja5oPAo1hBiNiTx1eWpYu3kx5c8bUDFzN8cNdDMTlGmqFttFz8dNzwYMYEQEwFvi3GOtvCkyYT50JaO/FTUeyqwPPB8iV5Ws/WDXqbB4uliRshhqWMTBvnLMqQ3fg6+9gYxm//eJz8IdrgztvMbS/rfCWZ2EaY=",
+  "L0YfeeIdPY4kU+JvpcgxvuaESvgFf4fBbmJlnAq+BdM=": "kDkEcU8Oi5Q9eWwvUjh9TcxJzMMCjO+F1TBU562SVmF5oclnpBGT7ajXNlWNtTYv5Pculod8ssWCzFEKvTdrxZh9KIPYbmXk8P0GVBjnVEANyyFMwvYZuE8mfZURaMCi4jjfAGQdYLDSRuxGZZah4yJWwuKZoztdEZxuHT40lQCyJR/ZJq+ongmmXRAviPerc0WOyBZsSlhTATG/nuFi4wN8S5M9CrCCM6yxu+yyzfkf5/ZAV0sCG4aTe+WXQVD4bmR38ye5slV8xl/f7AY=",
+  "OVNU0ag/TGthbSFXEUnKttkXSdntQT5dOhzmxPh28Ls=": "D1H6BtjaOY7XBqJah4sq6U7duYOUGsIbUVuOmM22+pdY/kdU+Gdwh7IjHOYy/NLu7F2usCi8KqEbmbtjrinIyJgemHJZntiYPxvIc7KZ7FyNIe7hkSXi/UhpYx/FYCGDvivtEE8bOw1QxhSMg/oZ5vmGGDLERhl3BCW3IngmH3CIThkkuAzx52d6ddRAHBXoE5iQ3oX2ExBbHqis4M2bGntYnvxKpgJzRnZh+IA+J7pHV3wyb4e8cTPnAIfOyfSDJskkV547umZJGhdaPrQ=",
+  "RqpzDRkcjmiyU0dCXx1aKnrDe2A7QrfPNeIjeOa5++U=": "AyUdRpyQ/ebQWvyE7T6MxuQx7TwQLZN9dBfRt3sFDlVavtTUgFiEoCcinghuIUIR48sIlXCfIo6x/bMW0juyELwlTVz+qq9e7ArPO0PIEc1UR95JbO42/qsA68CuV2rkGQXl8bG/sO0bzVyYaCheDI+mtbd1iaNhH1s/XDVkX4DQtPf1VKEGPxaJXB4gzo2624ioux0jpFfe7oQjZ1DAn+esRXPtKzOkNKDDKdqCEtns6dpgzInYDoGC363/mYuYe0IOgRi/W5CINyTThK4=",
+  "d8SiA5Xdi+Eq34640GuOvki51UbFhSHioLaJLiTSwhE=": "Of4ZoEyCRU42FQSHy4k+RJiZmgMFPfRm2xnmqy0NrwfXJc9sgFlErci7J7LEphQVGA9MZhiQPjMvCMjF+SwQTbL8814ky4uwH0K0f+FWpaEQ4iIPu/C9vkiV7VRWrbyCCGCTGGf+sLaQTe5y9l6/oU8uym/29x3zDNLfZBiFXGjTpZu3U9X/KI2lQiKS5sC0saOCJcpFWrjJoz23meSZ5fN98n7ygXFPQRoBq8pfTOxRaSfBOqm5ks4/ybHX9zgLmyRaRDdTqoQUQEKbejAz",
+  "n8C6igF7qzEUWXDgoBVSP0vykdE2Mo3ajJmBKmiIs9s=": "efnpBHnjTlfJM+A6VykNCHQ0VWP4zfD5aTjNOQAezDxb4C8WnVXyCkKLL2pS84StIRX8HElsidKXEaLXVaWSACIS3OSps+oZ5s9HzY6M/n/PIGf/YNohpQeFH8Q45LlP9ydVT5QbMrZu1W/uFKWTI8RFO5XTIQENAiNyMGQbD7lmz4sq4pCAVowMlTRYqv/aNNN7DUUPrP3SLG2I5XKYcBIe8olQvaxySFTVB67gKdr1lq5NWpNqvNwOCJJJA9bTn7E1fDpZzfB/6Tr7ygY=",
+  "oIis0ODjbZ0FaAkqsItjPrXw7GZzTz1+Q3xc3/BE6Fo=": "Qsj3CRBS4qCyBQ3ogzIsYdCl739NIH65sY7a7TnNBRi1SMqx8LoX2sGsUdhsLB0/zy9K9enQfARcYCxSWIRr8jMqY8gDKVLyB2wezljCdtx2ebLzfJyKzZPGYGm9KJod5Ht79K53tazwgpZB6QXD5k/44AL4ann8FOz3A9ixuJM+2PzzocQx0xhaoTzJuKp631LhtM9IoYze7/XA81kN9gxPdB3szf741MgGQKazNOwJE/jlnIstwOFPoxkUug4CFj0pykVmh0oy9w1mwiw=",
+  "wEpkvrp9OM1IoVDw8cB2IeJP/U7RT48qn/XH8Ctnz/E=": "8VbeVtHifPHcJWbMnXQ28R2CBIRCOXuc6vXzdhyz4lSr6/IzbE0PDHFJIlTjRORtUeGdho+dbSzicWv2MkICoXmqtNnKzAWeBYH6PdEYylqhQd3JSlCcK42ZCvZcoXxSpLXhA/jKlH6mmH/9lXwkroZ8i9h/o5nJxm+gvxM/0kDXRmtb6XlmJturKWJT+Dk5ypZrJgRE+A7XGJVSXE+mkf4SthJdVB47aIgtxadb85UzLOI3Inbm8Wju/9cupc7FGtq93SvVtMFaVGNDgS9t",
+  "xkcIvOJC29JVRtln3B5+Fsp9voFpY/a75mKJ0hTqm0Y=": "v9AjxvKZObxRHUuucSrfCKB8s1mR8kyU1MY/OP+rSnPvkfeyGmCdtk/AYgPDMzaMrpdp8We3ZZl+69DXZJA6MJklTzHlSs6MkPeLMyOhghP50QUfxiNfhaSQOazKxE7KHsW6iEXl7dLKmp3H4m257l32tfJewPyBAhubOXkMmg6+u7/lkNYnGcrmX5Z/NvFd4BFFY4dCme+5z/zAgtVQMBcM/9iF+DSB1scVv+SEF3xJLOCsqbahPMoQ+ARZxTAA7tDwX4Fct9UICez2TXQ="
+});
+const byId = id => document.getElementById(id);
+const input = byId('pdf');
+const lang = byId('language');
+const tr = (en, ar) => arabic ? ar : en;
+const encode = value => new TextEncoder().encode(value);
+const digest = async value => new Uint8Array(await crypto.subtle.digest('SHA-256', value));
+const messages = {
+  idle: ['Page reference','مرجع الصفحة'],
+  waiting: ['Checking reference…','جارٍ فحص المرجع…'],
+  found: ['Page code matched','رمز الصفحة مطابق'],
+  unknown: ['Code not recognised','الرمز غير مسجّل'],
+  offline: ['Check unavailable','تعذّر التحقق']
+};
+const tips = {
+  idle: ['Scan the QR code on the document or tap it in the PDF to see the registered page details.','امسح رمز الاستجابة السريعة على الصفحة أو اضغط عليه داخل الملف لعرض بيانات الصفحة المسجّلة.'],
+  waiting: ['Please wait while this device checks the code.','يرجى الانتظار لحين اكتمال الفحص على جهازك.'],
+  found: ['This code matches a Euro Agri record. Compare the details below with the footer of your page.','الرمز مطابق لسجل يورو أجري. قارن البيانات التالية بما هو مطبوع أسفل الصفحة.'],
+  unknown: ['No record matches this code. Scan the original page again or contact Euro Agri Trading.','لا يوجد سجل مطابق لهذا الرمز. امسح رمز الصفحة الأصلية مرة أخرى أو تواصل مع يورو أجري.'],
+  offline: ['Open the full link in a current browser using HTTPS.','افتح الرابط كاملًا في متصفح حديث باستخدام اتصال آمن.']
+};
+const outcomes = {
+  reading: ['Comparing the file on this device…','جارٍ مقارنة الملف على جهازك…'],
+  match: ['Exact match. The entire PDF matches the original unsigned file.','الملف مطابق بالكامل لنسخة التوقيع الأصلية قبل التوقيع.'],
+  different: ['Different file. Signing, editing or saving a new copy can change the file.','الملف مختلف. قد يكون السبب توقيع الملف أو تعديله أو إعادة حفظه.'],
+  invalid: ['Select the original PDF, up to 25 MB.','اختر ملف العقد الأصلي بصيغة PDF وبحجم لا يتجاوز ٢٥ ميغابايت.'],
+  error: ['The file could not be read. Select the original PDF and try again.','تعذّرت قراءة الملف. اختر الملف الأصلي وحاول مرة أخرى.']
+};
+let arabic = navigator.language.toLowerCase().startsWith('ar');
+let state = 'idle', check = '', entry = null, sequence = 0;
+function render() {
+  const valid = state === 'found' && entry !== null;
+  document.documentElement.lang = arabic ? 'ar' : 'en';
+  document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+  lang.textContent = tr('العربية','English');
+  lang.lang = tr('ar','en');
+  lang.hidden = false;
+  byId('label').textContent = tr('Document verification','التحقق من المستندات');
+  byId('state').dataset.tone = ['unknown','offline'].includes(state) ? 'bad' : 'neutral';
+  byId('mark').hidden = !valid;
+  byId('title').textContent = tr(...messages[state]);
+  byId('message').textContent = tr(...tips[state]);
+  byId('record').hidden = byId('fileSection').hidden = !valid;
+  if (!valid) {
+    for (const id of ['contract','revision','page','fingerprint','checkResult']) byId(id).textContent = '';
+    return;
+  }
+  byId('contractLabel').textContent = tr('Agreement number','رقم العقد');
+  byId('contract').textContent = entry.id;
+  byId('revisionLabel').textContent = tr('Registered copy','النسخة المسجّلة');
+  byId('revision').textContent = tr('Rev. '+entry.rev+' · For signature','الإصدار '+entry.rev+' · نسخة للتوقيع');
+  byId('pageLabel').textContent = tr('Page','الصفحة');
+  const section = {'Agreement':'العقد','Schedule 1':'الملحق الأول','Schedule 2':'الملحق الثاني'};
+  byId('page').textContent = tr(entry.page+' of '+entry.total+' · '+entry.section,entry.page+' من '+entry.total+' · '+section[entry.section]);
+  byId('fingerLabel').textContent = tr('Page fingerprint','بصمة الصفحة');
+  byId('fingerprint').textContent = entry.fp.match(/.{4}/g).join(' ');
+  byId('note').textContent = tr('The code identifies this page. It cannot confirm that the text is unchanged or that anyone has signed the agreement.','يحدّد الرمز الصفحة المسجّلة فقط. لا يثبت سلامة النص من التعديل أو توقيع أيّ طرف على الاتفاق.');
+  byId('fileTitle').textContent = tr('Check the full PDF','مطابقة الملف بالكامل');
+  byId('help').textContent = tr('Choose the original unsigned PDF to compare it on this device. Your file stays on your device.','اختر النسخة الأصلية قبل التوقيع للمقارنة. تتم المقارنة على جهازك دون رفع الملف.');
+  byId('choose').textContent = tr('Choose PDF','اختر ملف PDF');
+  const status = byId('checkResult');
+  status.hidden = !check;
+  status.textContent = check ? tr(...outcomes[check]) : '';
+  status.dataset.tone = check === 'match' || check === 'reading' ? 'good' : 'bad';
+}
+async function loadRecord() {
+  const current = ++sequence;
+  entry = null;
+  input.value = '';
+  check = '';
+  const ref = location.hash.slice(1);
+  if (!ref) { state = 'idle'; render(); return; }
+  if (!/^[A-Za-z0-9_-]{22}$/.test(ref)) { state = 'unknown'; render(); return; }
+  if (!window.crypto || !window.crypto.subtle) { state = 'offline'; render(); return; }
+  state = 'waiting';
+  render();
+  try {
+    const index = btoa(String.fromCharCode(...await digest(encode('index:'+ref))));
+    if (current !== sequence) return;
+    if (!Object.hasOwn(registry,index)) { state = 'unknown'; render(); return; }
+    const sealed = Uint8Array.from(atob(registry[index]), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw',await digest(encode('page:'+ref)),'AES-GCM',false,['decrypt']);
+    const data = await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.slice(0,12),additionalData:encode(index)},key,sealed.slice(12));
+    if (current !== sequence) return;
+    entry = JSON.parse(new TextDecoder().decode(data));
+    state = 'found';
+  } catch {
+    if (current !== sequence) return;
+    entry = null;
+    state = 'offline';
+  }
+  render();
+}
+async function compare(file) {
+  if (!entry || !file) return;
+  const current = ++sequence;
+  if (!file.size || file.size > 25*1024*1024) { check='invalid'; render(); return; }
+  check = 'reading';
+  render();
+  try {
+    const bytes = await file.arrayBuffer();
+    if (current !== sequence) return;
+    const hex = Array.from(await digest(bytes), b => b.toString(16).padStart(2,'0')).join('');
+    if (current !== sequence) return;
+    check = hex === entry.pdf ? 'match' : 'different';
+  } catch {
+    if (current !== sequence) return;
+    check = 'error';
+  }
+  render();
+}
+lang.addEventListener('click', () => { arabic = !arabic; render(); });
+byId('choose').addEventListener('click', () => { input.value = ''; input.click(); });
+input.addEventListener('change', () => compare(input.files[0]));
+window.addEventListener('hashchange', loadRecord);
+loadRecord();
+</script>
+</body>
+</html>
