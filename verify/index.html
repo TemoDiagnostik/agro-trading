@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E0PE0b/3LRDsncfcntixBotDYRExQ5bkX2gdAbZQsJU='; style-src 'sha256-4N5CuihPrPcChWjxqCi21Wd9wPKFXJ+ecX0pcaVk01U='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d7T5UNaobOhf6ivdZYOsxNhxiwqQHFS4Jpvfgj91iis='; style-src 'sha256-yN+KEqJOPbSYs6z/iO56qSPE6CRSxX892rzLQ6PN/pQ='; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#184c3b">
 <title>Page verification | Euro Agri Trading</title>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -21,19 +21,15 @@ header{background:#fff;border-top:5px solid var(--green);border-bottom:1px solid
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:.45rem;border:1px solid var(--green);color:white;background:var(--green);padding:.68rem 1.25rem;font-weight:650}
 button:hover{background:#103c2c}
 button:focus-visible{outline:3px solid #aa792e;outline-offset:3px}
-#language{margin-inline-start:auto;flex:none;background:white;color:var(--green);font-size:.92rem;padding:.45rem .8rem;border-color:var(--line)}
-#language:hover{border-color:var(--green)}
 main{max-width:43rem;margin:clamp(1.25rem,5vh,4rem) auto 2rem;padding:0 1rem}
 article{background:white;border:1px solid var(--line);border-radius:1rem;overflow:hidden;box-shadow:0 10px 30px #21373308}
 section{padding:clamp(1.2rem,4.7vw,2.1rem)}
 #fileSection{border-top:1px solid var(--line);background:#fafbf8}
 h1,h2,p,dl,dd{margin:0}
 h1{font:500 clamp(1.8rem,6.8vw,2.7rem)/1.16 Georgia,serif;letter-spacing:-.03em}
-html[dir=rtl] h1{font:700 1.7rem/1.5 system-ui;letter-spacing:normal}
 h2{font-size:1.14rem}
 p{color:var(--sub);margin-top:.55rem}
 .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--gold);margin:0 0 .65rem}
-html[dir=rtl] .eyebrow{letter-spacing:0;font-size:.95rem}
 #state{display:flex;align-items:center;gap:.65rem}
 #state[data-tone=bad],#checkResult[data-tone=bad]{color:#8f2f28}
 #mark{width:2.1rem;height:2.1rem;flex:none;background:#dff2e7;border-radius:50%;padding:.4rem;color:#116541}
@@ -53,7 +49,6 @@ footer{padding:1.1rem .2rem;color:var(--sub);text-align:center;font-size:.86rem}
 <header><div class="bar">
 <img src="/logo-email.png" width="54" height="54" alt="">
 <strong dir="ltr">Euro Agri Trading s.r.o.</strong>
-<button id="language" type="button" lang="ar" hidden>العربية</button>
 </div></header>
 <main>
 <article>
@@ -102,66 +97,57 @@ const registry = Object.freeze({
 });
 const byId = id => document.getElementById(id);
 const input = byId('pdf');
-const lang = byId('language');
-const tr = (en, ar) => arabic ? ar : en;
 const encode = value => new TextEncoder().encode(value);
 const digest = async value => new Uint8Array(await crypto.subtle.digest('SHA-256', value));
 const messages = {
-  idle: ['Page reference','مرجع الصفحة'],
-  waiting: ['Checking reference…','جارٍ فحص المرجع…'],
-  found: ['Page code matched','رمز الصفحة مطابق'],
-  unknown: ['Code not recognised','الرمز غير مسجّل'],
-  offline: ['Check unavailable','تعذّر التحقق']
+  idle: 'Page reference',
+  waiting: 'Checking reference…',
+  found: 'Page code matched',
+  unknown: 'Code not recognised',
+  offline: 'Check unavailable'
 };
 const tips = {
-  idle: ['Scan the QR code on the document or tap it in the PDF to see the registered page details.','امسح رمز الاستجابة السريعة على الصفحة أو اضغط عليه داخل الملف لعرض بيانات الصفحة المسجّلة.'],
-  waiting: ['Please wait while this device checks the code.','يرجى الانتظار لحين اكتمال الفحص على جهازك.'],
-  found: ['This code matches a Euro Agri record. Compare the details below with the footer of your page.','الرمز مطابق لسجل يورو أجري. قارن البيانات التالية بما هو مطبوع أسفل الصفحة.'],
-  unknown: ['No record matches this code. Scan the original page again or contact Euro Agri Trading.','لا يوجد سجل مطابق لهذا الرمز. امسح رمز الصفحة الأصلية مرة أخرى أو تواصل مع يورو أجري.'],
-  offline: ['Open the full link in a current browser using HTTPS.','افتح الرابط كاملًا في متصفح حديث باستخدام اتصال آمن.']
+  idle: 'Scan the QR code on the document or tap it in the PDF to see the registered page details.',
+  waiting: 'Please wait while this device checks the code.',
+  found: 'This code matches a Euro Agri record. Compare the details below with the footer of your page.',
+  unknown: 'No record matches this code. Scan the original page again or contact Euro Agri Trading.',
+  offline: 'Open the full link in a current browser using HTTPS.'
 };
 const outcomes = {
-  reading: ['Comparing the file on this device…','جارٍ مقارنة الملف على جهازك…'],
-  match: ['Exact match. The entire PDF matches the original unsigned file.','الملف مطابق بالكامل لنسخة التوقيع الأصلية قبل التوقيع.'],
-  different: ['Different file. Signing, editing or saving a new copy can change the file.','الملف مختلف. قد يكون السبب توقيع الملف أو تعديله أو إعادة حفظه.'],
-  invalid: ['Select the original PDF, up to 25 MB.','اختر ملف العقد الأصلي بصيغة PDF وبحجم لا يتجاوز ٢٥ ميغابايت.'],
-  error: ['The file could not be read. Select the original PDF and try again.','تعذّرت قراءة الملف. اختر الملف الأصلي وحاول مرة أخرى.']
+  reading: 'Comparing the file on this device…',
+  match: 'Exact match. The entire PDF matches the original unsigned file.',
+  different: 'Different file. Signing, editing or saving a new copy can change the file.',
+  invalid: 'Select the original PDF, up to 25 MB.',
+  error: 'The file could not be read. Select the original PDF and try again.'
 };
-let arabic = navigator.language.toLowerCase().startsWith('ar');
 let state = 'idle', check = '', entry = null, sequence = 0;
 function render() {
   const valid = state === 'found' && entry !== null;
-  document.documentElement.lang = arabic ? 'ar' : 'en';
-  document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-  lang.textContent = tr('العربية','English');
-  lang.lang = tr('ar','en');
-  lang.hidden = false;
-  byId('label').textContent = tr('Document verification','التحقق من المستندات');
+  byId('label').textContent = 'Document verification';
   byId('state').dataset.tone = ['unknown','offline'].includes(state) ? 'bad' : 'neutral';
   byId('mark').hidden = !valid;
-  byId('title').textContent = tr(...messages[state]);
-  byId('message').textContent = tr(...tips[state]);
+  byId('title').textContent = messages[state];
+  byId('message').textContent = tips[state];
   byId('record').hidden = byId('fileSection').hidden = !valid;
   if (!valid) {
     for (const id of ['contract','revision','page','fingerprint','checkResult']) byId(id).textContent = '';
     return;
   }
-  byId('contractLabel').textContent = tr('Agreement number','رقم العقد');
+  byId('contractLabel').textContent = 'Agreement number';
   byId('contract').textContent = entry.id;
-  byId('revisionLabel').textContent = tr('Registered copy','النسخة المسجّلة');
-  byId('revision').textContent = tr('Rev. '+entry.rev+' · For signature','الإصدار '+entry.rev+' · نسخة للتوقيع');
-  byId('pageLabel').textContent = tr('Page','الصفحة');
-  const section = {'Agreement':'العقد','Schedule 1':'الملحق الأول','Schedule 2':'الملحق الثاني'};
-  byId('page').textContent = tr(entry.page+' of '+entry.total+' · '+entry.section,entry.page+' من '+entry.total+' · '+section[entry.section]);
-  byId('fingerLabel').textContent = tr('Page fingerprint','بصمة الصفحة');
+  byId('revisionLabel').textContent = 'Registered copy';
+  byId('revision').textContent = 'Rev. '+entry.rev+' · For signature';
+  byId('pageLabel').textContent = 'Page';
+  byId('page').textContent = entry.page+' of '+entry.total+' · '+entry.section;
+  byId('fingerLabel').textContent = 'Page fingerprint';
   byId('fingerprint').textContent = entry.fp.match(/.{4}/g).join(' ');
-  byId('note').textContent = tr('The code identifies this page. It cannot confirm that the text is unchanged or that anyone has signed the agreement.','يحدّد الرمز الصفحة المسجّلة فقط. لا يثبت سلامة النص من التعديل أو توقيع أيّ طرف على الاتفاق.');
-  byId('fileTitle').textContent = tr('Check the full PDF','مطابقة الملف بالكامل');
-  byId('help').textContent = tr('Choose the original unsigned PDF to compare it on this device. Your file stays on your device.','اختر النسخة الأصلية قبل التوقيع للمقارنة. تتم المقارنة على جهازك دون رفع الملف.');
-  byId('choose').textContent = tr('Choose PDF','اختر ملف PDF');
+  byId('note').textContent = 'The code identifies this page. It cannot confirm that the text is unchanged or that anyone has signed the agreement.';
+  byId('fileTitle').textContent = 'Check the full PDF';
+  byId('help').textContent = 'Choose the original unsigned PDF to compare it on this device. Your file stays on your device.';
+  byId('choose').textContent = 'Choose PDF';
   const status = byId('checkResult');
   status.hidden = !check;
-  status.textContent = check ? tr(...outcomes[check]) : '';
+  status.textContent = check ? outcomes[check] : '';
   status.dataset.tone = check === 'match' || check === 'reading' ? 'good' : 'bad';
 }
 async function loadRecord() {
@@ -210,7 +196,6 @@ async function compare(file) {
   }
   render();
 }
-lang.addEventListener('click', () => { arabic = !arabic; render(); });
 byId('choose').addEventListener('click', () => { input.value = ''; input.click(); });
 input.addEventListener('change', () => compare(input.files[0]));
 window.addEventListener('hashchange', loadRecord);
