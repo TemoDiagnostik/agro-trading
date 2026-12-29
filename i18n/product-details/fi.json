@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Kalsiumkarbonaatti · % CaCO₃ ≠ % Ca ≠ % CaO · Puhtaus · Raekoko",
   "detail.identity.phosphoric-acid": "Fosforihappo · % H₃PO₄ ≠ % P₂O₅ · Puhtaus · F⁻ · Kadmium ja epäpuhtaudet",
   "detail.identity.potassium-chloride": "Kaliumkloridi / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Lannoitteiden lisäaineet ja paakkuuntumisenestoaineet · Koostumus · Yhteensopivuus lannoitteiden kanssa · Tehon osoittaminen"
+  "detail.identity.fertilizer-additives": "Lannoitteiden lisäaineet ja paakkuuntumisenestoaineet · Koostumus · Yhteensopivuus lannoitteiden kanssa · Tehon osoittaminen",
+  "detail.nutrients": "Ravinteiden tunnukset",
+  "detail.gradeRange": "Pitoisuusalue"
 }

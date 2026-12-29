@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Calciumcarbonaat · % CaCO₃ ≠ % Ca ≠ % CaO · Zuiverheid · Korrelgrootte",
   "detail.identity.phosphoric-acid": "Fosforzuur · % H₃PO₄ ≠ % P₂O₅ · Zuiverheid · F⁻ · Cadmium en onzuiverheden",
   "detail.identity.potassium-chloride": "Kaliumchloride / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Meststofadditieven en antiklontermiddelen · Samenstelling · Compatibiliteit met meststoffen · Werking"
+  "detail.identity.fertilizer-additives": "Meststofadditieven en antiklontermiddelen · Samenstelling · Compatibiliteit met meststoffen · Werking",
+  "detail.nutrients": "Symbolen van voedingsstoffen",
+  "detail.gradeRange": "Gehaltebereik"
 }

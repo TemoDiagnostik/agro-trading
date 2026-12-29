@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Ανθρακικό ασβέστιο · % CaCO₃ ≠ % Ca ≠ % CaO · Καθαρότητα · Μέγεθος σωματιδίων",
   "detail.identity.phosphoric-acid": "Φωσφορικό οξύ · % H₃PO₄ ≠ % P₂O₅ · Καθαρότητα · F⁻ · Κάδμιο και προσμείξεις",
   "detail.identity.potassium-chloride": "Χλωριούχο κάλιο / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Πρόσθετα λιπασμάτων και αντισυσσωματικά · Σύνθεση · Συμβατότητα με λιπάσματα · Απόδοση"
+  "detail.identity.fertilizer-additives": "Πρόσθετα λιπασμάτων και αντισυσσωματικά · Σύνθεση · Συμβατότητα με λιπάσματα · Απόδοση",
+  "detail.nutrients": "Σύμβολα θρεπτικών στοιχείων",
+  "detail.gradeRange": "Εύρος περιεκτικότητας"
 }

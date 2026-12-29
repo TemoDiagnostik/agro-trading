@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Calciumcarbonat · % CaCO₃ ≠ % Ca ≠ % CaO · Renhed · Kornstørrelse",
   "detail.identity.phosphoric-acid": "Fosforsyre · % H₃PO₄ ≠ % P₂O₅ · Renhed · F⁻ · Cadmium og urenheder",
   "detail.identity.potassium-chloride": "Kaliumchlorid / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Gødningstilsætningsstoffer og antiklumpningsmidler · Sammensætning · Forenelighed med gødning · Virkning"
+  "detail.identity.fertilizer-additives": "Gødningstilsætningsstoffer og antiklumpningsmidler · Sammensætning · Forenelighed med gødning · Virkning",
+  "detail.nutrients": "Næringsstoffernes symboler",
+  "detail.gradeRange": "Indholdsinterval"
 }

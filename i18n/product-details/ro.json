@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Carbonat de calciu · % CaCO₃ ≠ % Ca ≠ % CaO · Puritate · Granulație",
   "detail.identity.phosphoric-acid": "Acid fosforic · % H₃PO₄ ≠ % P₂O₅ · Puritate · F⁻ · Cadmiu și impurități",
   "detail.identity.potassium-chloride": "Clorură de potasiu / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Aditivi pentru îngrășăminte și agenți antiaglomeranți · Compoziție · Compatibilitate cu îngrășămintele · Eficacitate"
+  "detail.identity.fertilizer-additives": "Aditivi pentru îngrășăminte și agenți antiaglomeranți · Compoziție · Compatibilitate cu îngrășămintele · Eficacitate",
+  "detail.nutrients": "Simbolurile nutrienților",
+  "detail.gradeRange": "Interval de concentrație"
 }

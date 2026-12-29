@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Kalsiyum karbonat · % CaCO₃ ≠ % Ca ≠ % CaO · Saflık · Tane boyu",
   "detail.identity.phosphoric-acid": "Fosforik asit · % H₃PO₄ ≠ % P₂O₅ · Saflık · F⁻ · Kadmiyum ve safsızlıklar",
   "detail.identity.potassium-chloride": "Potasyum klorür / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Gübre katkıları ve topaklanma önleyiciler · Bileşim · Gübrelerle uyumluluk · Etkinlik"
+  "detail.identity.fertilizer-additives": "Gübre katkıları ve topaklanma önleyiciler · Bileşim · Gübrelerle uyumluluk · Etkinlik",
+  "detail.nutrients": "Besin elementi sembolleri",
+  "detail.gradeRange": "İçerik aralığı"
 }
