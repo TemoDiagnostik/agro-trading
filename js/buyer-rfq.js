@@ -23,6 +23,14 @@
   const QUOTE = 'Buyer Commercial RFQ';
   const SPECS = 'Product Specification Request';
   const SHIPMENT = 'Shipment Documentation Request';
+  const REVIEW = 'Factory and product review';
+  const contextLine = document.getElementById('rfqContext');
+  const topics = new Map([
+    ['Boron','boron'], ['Manganese','manganese'], ['Copper','copper'], ['Molybdenum','molybdenum'],
+    ['Iron chelate','iron'], ['Zinc chelate','zinc'], ['Selected specialty formulations','specialty']
+  ]);
+  const origins = new Map(['Egypt', 'Morocco', 'Jordan'].map(country => ['Rock phosphate — ' + country, country]));
+  const genericGrade = value => /^(?:Various formulas|Specification on request|Grade on request|Composition on request|Lot-specific analysis|Requirement-led|18[-–]34\s*%\s*P2O5|Mn|B|Cu|Mo|Mg\s*\+\s*N)$/i.test(String(value || '').normalize('NFKC').trim());
   const INTERMEDIARY = 'Intermediary or buyer representative';
   const prefilled = new Map();
   const notes = new Map();
@@ -44,6 +52,8 @@
       return;
     }
 
+    form.dataset.gradeHint = dictionary['rfq.gradeHint'] || '';
+    updateContext(dictionary);
     form.dataset.invalidQuantity = dictionary['rfq.invalidQuantity'] || '';
     form.dataset.invalidSite = dictionary['rfq.invalidSite'] || '';
     form.dataset.requiredMessage = dictionary['rfq.validation.required'] || '';
@@ -66,7 +76,9 @@
   function validateField(field) {
     field.setCustomValidity('');
     if (field.disabled) return;
-    if (field === quantity && (field.validity.badInput || (field.value && !(field.valueAsNumber > 0)))) {
+    if (field === grade && genericGrade(field.value)) {
+      field.setCustomValidity(dictionaryValue('gradeHint', 'Specify the grade or formulation you need.'));
+    } else if (field === quantity && (field.validity.badInput || (field.value && !(field.valueAsNumber > 0)))) {
       field.setCustomValidity(dictionaryValue('invalidQuantity', 'Enter a positive quantity in metric tonnes.'));
     } else if (field === website && field.value.trim()) {
       const value = field.value.trim();
@@ -88,9 +100,19 @@
 
   // Every mode uses the original receipt service. Disabled fields neither validate
   // nor contribute their values to FormData, even if the visitor switches back.
+  function updateContext(labels = window.EuroAgriCurrentDictionary || {}) {
+    const topic = selectedContext.value;
+    const origin = origins.get(topic);
+    const key = requestType.value === REVIEW ? 'review.title'
+      : origin && requestType.value === SHIPMENT ? 'origins.' + origin.toLowerCase()
+      : topics.has(topic) ? 'catalogue.product.' + topics.get(topic) + '.name' : '';
+    contextLine.textContent = key ? (labels[key] || (requestType.value === REVIEW ? REVIEW : origin || topic)) : '';
+    contextLine.hidden = !contextLine.textContent;
+  }
+
   function updateFields() {
     const quote = requestType.value === QUOTE;
-    const delivery = requestType.value !== SPECS;
+    const delivery = quote || requestType.value === SHIPMENT;
     const visible = {
       quote, delivery,
       agent: quote && role.value === INTERMEDIARY,
@@ -111,7 +133,8 @@
     document.getElementById('rfq-quantityHint').hidden =
       !quote || !['Recurring supply', 'Annual contract'].includes(purpose.value);
     // Leave room for the qualification summary within the original 1,800-character intake limit.
-    technical.maxLength = quote ? 1350 : 1800;
+    technical.maxLength = quote ? 1350 : (requestType.value === REVIEW ? 1750 : 1800);
+    updateContext();
     const noteKey = quote ? 'technical' : delivery ? 'shipmentNotes' : 'specNotes';
     technical.closest('label').querySelectorAll('[data-i18n]').forEach(span => {
       span.hidden = span.dataset.i18n !== 'rfq.' + noteKey;
@@ -128,12 +151,23 @@
   // Keep the new qualification answers in the intake service's established
   // notes field as well as named fields, without inserting them into the UI.
   function prepareIntake(data) {
-    if (requestType.value === SPECS) {
+    if (requestType.value === REVIEW || requestType.value === SPECS) {
+      // The receiving service accepts the technical route. Carry the specific
+      // review scope independently of the selected product and the visitor's text.
+      if (requestType.value === REVIEW) {
+        data.set('Request Type', SPECS);
+        data.set('Review Scope', REVIEW);
+        data.set(selectedContext.name, REVIEW + ' — ' + (selectedContext.value || product.value).slice(0, 180));
+        data.set(technical.name, [REVIEW, technical.value.trim()].filter(Boolean).join('\n'));
+      }
       // Preserve the legacy delivery keys without borrowing data from a quotation.
       for (const key of ['Quantity', 'Destination or Discharge Port', 'Required Delivery Window']) {
         data.set(key, 'Not applicable (technical request)');
       }
       return;
+    }
+    if (origins.has(selectedContext.value) && requestType.value === SHIPMENT) {
+      data.set('Requested Origin', origins.get(selectedContext.value));
     }
     if (quantity.value) data.set('Quantity', quantity.value + ' MT');
     if (!packDetail.disabled && packDetail.value.trim()) {
@@ -193,14 +227,15 @@
     clearPrefilledDetails();
     selectedContext.value = String(context.topic || '').slice(0, 220);
     chooseProduct(context.category || context.topic);
-    requestType.value = context.request === 'Specification Request' ? SPECS
+    const review = context.request === REVIEW || (context.topic === REVIEW && context.request === SHIPMENT);
+    if (context.topic === REVIEW) selectedContext.value = '';
+    requestType.value = review ? REVIEW : context.request === 'Specification Request' ? SPECS
       : [SPECS, SHIPMENT].includes(context.request) ? context.request : QUOTE;
     if (context.request === 'Recurring Supply Enquiry') purpose.value = 'Recurring supply';
     if (context.topic === 'Commercial farm purchasing enquiry') role.value = 'Farm';
     // Generic catalogue descriptions are not actual buyer specifications.
-    const unspecified = /^(Various formulas|Grade on request|Composition on request|Lot-specific analysis|Requirement-led|18-34% P₂O₅)$/i;
     const suggested = grades();
-    const requested = unspecified.test(context.grade || '') ? '' : context.grade;
+    const requested = genericGrade(context.grade) || !product.value ? '' : context.grade;
     fill(grade, requested || (suggested.length === 1 ? suggested[0] : ''));
     if (context.packaging) {
       const standard = Array.from(packaging.options).some(option => option.value === context.packaging);
@@ -208,10 +243,8 @@
       if (!standard) fill(packDetail, context.packaging);
     }
     updateFields();
-    // A request for the product specification is already explicit in Request Type.
-    if (!(requestType.value === SPECS && context.technical === 'Please provide the relevant product specification, TDS, SDS and representative COA where available.')) {
-      fill(technical, context.technical);
-    }
+    // Old links can include English instructions intended for the visitor.
+    // Keep instructions outside the customer's free-text message.
   }
 
   function applyQueryPrefill() {
@@ -230,7 +263,7 @@
     const params = new URLSearchParams(location.search);
     const submissionId = params.get('submission') || '';
 
-    if (params.get('rfq') !== 'received' || !/^EAT-RFQ-[A-Z0-9-]+$/i.test(submissionId)) {
+    if (params.get('rfq') !== 'received' || !/^EAT-RFQ-\d{8}-\d{6}-[A-F0-9]{6}$/.test(submissionId)) {
       return;
     }
 
@@ -243,7 +276,9 @@
   form.querySelectorAll('input, select, textarea').forEach(field => {
     const refresh = () => {
       field.setCustomValidity('');
-      if (field === quantity || field === website || form.classList.contains('was-validated')) validateField(field);
+      if (field === grade && genericGrade(field.value)) {
+      field.setCustomValidity(dictionaryValue('gradeHint', 'Specify the grade or formulation you need.'));
+    } else if (field === quantity || field === website || form.classList.contains('was-validated')) validateField(field);
     };
     field.addEventListener('input', refresh);
     field.addEventListener('change', refresh);
@@ -275,16 +310,23 @@
     // Do not restore an earlier product if the visitor later reloads this URL.
     const url = new URL(location.href);
     ['rfqProduct', 'rfqCategory', 'rfqGrade', 'rfqPackaging', 'rfqTechnical'].forEach(key => url.searchParams.delete(key));
+    if (requestType.value === REVIEW) url.searchParams.set('rfqRequest', REVIEW);
     history.replaceState({}, '', url.pathname + url.search + url.hash);
   });
 
   requestType.addEventListener('change', () => {
     updateFields();
     const url = new URL(location.href);
+    if (url.searchParams.get('rfqProduct') === REVIEW && requestType.value !== REVIEW) url.searchParams.delete('rfqProduct');
+    if (origins.has(selectedContext.value) && requestType.value !== SHIPMENT) {
+      selectedContext.value = product.value;
+      url.searchParams.set('rfqProduct', product.value);
+      updateContext();
+    }
     if (url.searchParams.has('rfqRequest')) {
       url.searchParams.set('rfqRequest', requestType.value);
       url.searchParams.delete('rfqTechnical');
-      if (requestType.value === SPECS) url.searchParams.delete('rfqPackaging');
+      if ([SPECS, REVIEW].includes(requestType.value)) url.searchParams.delete('rfqPackaging');
       history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
   });
@@ -341,7 +383,7 @@
     }
 
     setSubmitting(true);
-    showStatus('sending', dictionaryValue('sendingMessage', 'Submitting your RFQ securely…'));
+    showStatus('sending', dictionaryValue('sendingMessage', 'Submitting your enquiry…'));
     languageInput.value = document.documentElement.lang || 'en';
 
     try {

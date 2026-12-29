@@ -104,9 +104,11 @@ for id,entry in technical_review.items():
 technical_token = re.compile(r'[A-Za-z0-9(][A-Za-z0-9₀-₉()%·/+\-]*[A-Za-z0-9₀-₉%)]|[A-Za-z0-9]')
 A = {key: technical_token.sub(lambda m: '\u2066'+m.group()+'\u2069', value) for key,value in A.items()}
 A['erpEnquiry'] = 'تستقبل شركة \u2066Euro Agri Trading s.r.o.\u2069، ومقرها التشيك، طلبات توريد مسحوق الفوسفات الصخري بتركيز \u206628% P₂O₅\u2069. أرسل الكمية المطلوبة وميناء الوصول لنتحقق مع الموردين من التوفر وحجم الحبيبات وخيارات الشحن السائب.'
+E.update({'ctaText':'Your enquiry includes the selected product and any specific grade shown. Please complete the remaining requirements.','use.npk':'Select the nitrogen, phosphorus and potassium balance to suit the crop and soil analysis. Confirm the application rate with an agronomist.'})
+A.update({'ctaText':'ينتقل اسم المنتج إلى النموذج مع الدرجة إن كانت محددة. استكمل متطلباتك قبل الإرسال.','use.npk':'تُختار نسب النيتروجين والفوسفور والبوتاسيوم وفق احتياجات المحصول وتحليل التربة. تُحدّد الجرعة بالتشاور مع مهندس زراعي.'})
 for lang,d in [('en',E),('ar',A)]:write('i18n/product-details/'+lang+'.json',json.dumps({**{'detail.'+k:v for k,v in d.items()},'cp.nav':json.loads(read('i18n/commercial-partnerships/'+lang+'.json'))['cp.nav']},ensure_ascii=False,indent=2)+'\n')
 # Other language selectors keep existing navigation and product translations;
-# shared new technical paragraphs use the reviewed English fallback.
+# retain the localized technical descriptions for each language.
 for p in (ROOT/'i18n').glob('*.json'):
  if p.stem not in ['en','ar']:
   detail_path='i18n/product-details/'+p.name
@@ -142,7 +144,6 @@ for p in cards:
  family_name=html.escape(base_labels['catalogue.family.'+family])
  parts=urlsplit(p['url']);query=dict(parse_qsl(parts.query))
  query['rfqRequest']='Product Specification Request'
- query['rfqTechnical']='Please provide the relevant product specification, TDS, SDS and representative COA where available.'
  specs_url=html.escape(urlunsplit((parts.scheme,parts.netloc,parts.path,urlencode(query),parts.fragment)))
  heading = product(p, 'name', 'h1')
  page_name = name
@@ -197,7 +198,7 @@ for p in cards:
 {picture}
 <div class="container detail-body">{t(basis,'p','class="detail-summary"')}<nav class="detail-nav" aria-label="Product sections"><a href="#specification">{t('specs')}</a><a href="#applications">{t('uses')}</a><a href="#packing">{t('packing')}</a><a href="#documents">{t('documents')}</a></nav>
 <section id="specification">{t('specs','h2')}<table class="detail-specs"><thead><tr>{t('parameter','th','scope="col"')}{t('confirmation','th','scope="col"')}</tr></thead><tbody>{rows}</tbody></table></section>
-<div class="detail-columns"><section class="detail-panel" id="applications">{t('uses','h2')}{t('use.'+family,'p')}</section><section class="detail-panel" id="packing">{t('packing','h2')}{t(packing,'p')}</section></div>
+<div class="detail-columns"><section class="detail-panel" id="applications">{t('uses','h2')}{t('use.npk' if id=='npk-granular' else 'use.'+family,'p')}</section><section class="detail-panel" id="packing">{t('packing','h2')}{t(packing,'p')}</section></div>
 <section class="detail-documents" id="documents">{t('documents','h2')}{t('docsText','p')}{t('complianceText','p')}{grade_document}<a class="btn btn-outline" data-i18n="catalogue.cta.specs" href="{specs_url}">Request specifications</a></section><section class="detail-cta">{t(cta_text,'p')}<a class="btn btn-primary" href="{cta_url}"><span data-i18n="catalogue.cta.offer">Request a quote</span></a></section></div></main>{footer}'''
  write(path,h+content)
 sitemap = read('sitemap.xml')

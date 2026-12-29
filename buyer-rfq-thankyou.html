@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html data-i18n-title="ui.noReceipt" lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buyer RFQ Received | Euro Agri Trading s.r.o.</title>
-  <meta name="description" content="Buyer RFQ submission confirmation for Euro Agri Trading s.r.o.">
+  <title>Submission status | Euro Agri Trading</title>
+  <meta name="description" content="Enquiry receipt for Euro Agri Trading s.r.o.">
   <meta name="robots" content="noindex,follow">
   <link rel="icon" type="image/png" href="favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
@@ -118,49 +118,20 @@
 <link rel="stylesheet" href="catalogue-identity.css?v=20261030.6">
 </head>
 <body>
-  <main class="card">
+  <main class="card" data-receipt="RFQ" data-success-title="confirmation.buyerTitle">
+    <div data-unconfirmed><p role="status" data-i18n="ui.noReceipt">Receipt not confirmed. Check your reference before trying again.</p></div>
+    <div data-confirmation hidden>
     <div class="mark" aria-hidden="true">✓</div>
-    <h1 id="confirmationTitle">Thank you. Your buyer RFQ has been received for commercial review.</h1>
+    <h1 id="confirmationTitle" data-i18n="rfq.success">Thank you. Your enquiry has been received for review.</h1>
     <div class="reference">
-      <strong id="referenceLabel">RFQ Reference</strong>
+      <strong id="referenceLabel" data-i18n="rfq.confirmation.reference">Enquiry reference</strong>
       <span id="submissionReference">Not available</span>
     </div>
-    <p class="muted" id="retainMessage">Please retain this reference for future correspondence regarding your RFQ.</p>
-    <a class="button" id="returnLink" href="index.html#contactFormBox">Return to Home</a>
+    <p class="muted" id="retainMessage" data-i18n="rfq.confirmation.retain">Please keep this reference for future correspondence.</p>
+    </div>
+    <a class="button" id="returnLink" data-i18n="nav.home" href="index.html">Return to Home</a>
   </main>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const params = new URLSearchParams(location.search);
-      const submission = params.get('submission') || '';
-      const language = window.EuroAgriLanguage.detect();
-      const reference = document.getElementById('submissionReference');
-
-      window.EuroAgriLanguage.applyDocumentLanguage(language);
-
-      if (/^EAT-RFQ-[A-Z0-9-]+$/i.test(submission)) {
-        reference.textContent = submission;
-      }
-
-      fetch(`i18n/${language}.json`, { cache: 'no-store' })
-        .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))))
-        .then(dictionary => {
-          document.title = dictionary['confirmation.buyerTitle'] || document.title;
-          if (!/^EAT-RFQ-[A-Z0-9-]+$/i.test(submission)) reference.textContent = dictionary['confirmation.unavailable'] || reference.textContent;
-          document.getElementById('confirmationTitle').textContent = dictionary['rfq.success'] || document.getElementById('confirmationTitle').textContent;
-          document.getElementById('referenceLabel').textContent = dictionary['rfq.confirmation.reference'] || document.getElementById('referenceLabel').textContent;
-          document.getElementById('retainMessage').textContent = dictionary['rfq.confirmation.retain'] || document.getElementById('retainMessage').textContent;
-          document.getElementById('returnLink').textContent = dictionary['nav.home'] || document.getElementById('returnLink').textContent;
-        })
-        .catch(() => {});
-
-      const returnUrl = new URL('index.html', location.href);
-      returnUrl.searchParams.set('lang', language);
-      returnUrl.hash = 'contactFormBox';
-      document.getElementById('returnLink').href = `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`;
-    })();
-  </script>
+  <script src="js/receipt-page.js?v=20261229.6"></script>
+  <script src="js/i18n.js?v=20261229.6"></script>
 </body>
 </html>

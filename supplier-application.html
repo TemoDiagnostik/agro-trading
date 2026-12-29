@@ -47,8 +47,13 @@
     button:hover,.return-button:hover{background:var(--green-dark)}
     button:disabled{opacity:.75;cursor:wait}
     .security-note{color:var(--muted);font-size:.86rem}
-    .hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+    .hp-field{position:absolute!important;inset-inline-start:0!important;top:0!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
     @media (max-width:720px){.grid,.choices{grid-template-columns:1fr}.intro,form{padding:22px}fieldset{padding:18px}.topbar-inner{min-height:68px}.logo{width:50px;height:50px}}
+    .field, .grid, form, fieldset, .choice, .card, .group-label {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+    input:not([type="checkbox"]):not([type="radio"]),textarea, .choices {min-inline-size:0;max-width:100%}
+    input[type="tel"],input[type="email"],input[type="url"],.brand strong {direction:ltr;unicode-bidi:isolate}
+    .brand,.brand div,legend,.intro,h1,button{overflow-wrap:anywhere;min-width:0;max-width:100%}
+    :dir(rtl) .choice {text-align:start}
   </style>
   <link rel="stylesheet" href="catalogue-secondary.css?v=20260917.1">
   <link rel="stylesheet" href="site-palette.css?v=20260918.10">
@@ -60,7 +65,7 @@
     <div class="topbar-inner">
       <img class="logo" src="logo-email.png" alt="Euro Agri Trading logo">
       <div>
-        <div class="brand">Euro Agri Trading s.r.o.</div>
+        <div class="brand" dir="ltr">Euro Agri Trading s.r.o.</div>
         <div class="tagline"><span data-i18n="supplier.tagline">EU-Based Fertilizer Sourcing &amp; Trade Coordination</span></div>
       </div>
     </div>
@@ -151,12 +156,12 @@
 
             <div class="field">
               <label for="monthlyCapacity"><span data-i18n="supplier.quantity">Indicative Available Quantity (MT)</span><span class="required">*</span></label>
-              <input id="monthlyCapacity" name="availableQuantityMt" type="text" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}" data-i18n-placeholder="supplier.placeholder.quantity" placeholder="Example: 1000" required>
+              <input id="monthlyCapacity" name="availableQuantityMt" type="text" maxlength="9" inputmode="decimal" dir="ltr" data-i18n-placeholder="supplier.placeholder.quantity" placeholder="Example: 1000" required>
             </div>
 
             <div class="field">
               <label for="moqMt"><span data-i18n="supplier.moq">Minimum Order Quantity — MOQ (MT)</span></label>
-              <input id="moqMt" name="moqMt" type="text" maxlength="9" inputmode="numeric" pattern="[0-9]{1,9}" data-i18n-placeholder="supplier.placeholder.moq" placeholder="Example: 25">
+              <input id="moqMt" name="moqMt" type="text" maxlength="9" inputmode="decimal" dir="ltr" data-i18n-placeholder="supplier.placeholder.moq" placeholder="Example: 25">
             </div>
 
             <div class="field full">
@@ -193,7 +198,7 @@
             </div>
             <div class="field">
               <label for="phone"><span data-i18n="supplier.phone">Phone / WhatsApp</span></label>
-              <input id="phone" name="phone" type="tel" maxlength="60" autocomplete="tel" placeholder="+420 732 133 919">
+              <input id="phone" name="phone" dir="ltr" type="tel" maxlength="60" autocomplete="tel" placeholder="+420 732 133 919">
             </div>
           </div>
         </fieldset>
@@ -213,7 +218,7 @@
     </div>
   </main>
 
-  <script src="js/i18n.js?v=20261101.1"></script>
+  <script src="js/i18n.js?v=20261229.6"></script>
   <script src="js/form-receipt.js?v=20261031.1"></script>
   <script>
     (function(){
@@ -226,6 +231,20 @@
       const submitStatus=document.getElementById("submitStatus");
 
       const translate=(key,fallback)=>(window.EuroAgriCurrentDictionary||{})[key]||fallback;
+      const amounts = ['monthlyCapacity','moqMt'].map(id => document.getElementById(id));
+      function parseAmount(field) {
+        const value = field.value.trim().replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace(/[,٫]/, '.');
+        const ok = (!field.required && !field.value) || (/^\d+(?:\.\d+)?$/.test(value) && Number(value) > 0);
+        field.setCustomValidity(ok ? '' : translate('supplier.invalidQuantity','Enter a positive quantity in tonnes.'));
+        return value;
+      }
+      amounts.forEach(field => {
+        field.addEventListener('input', () => parseAmount(field));
+        field.addEventListener('change', () => parseAmount(field));
+      });
+      form.addEventListener('formdata', event => {
+        amounts.forEach(field => event.formData.set(field.name, parseAmount(field)));
+      });
       const updateLanguage=()=>{form.elements.namedItem("Language").value=document.documentElement.lang||"en";};
       document.addEventListener("euroagri:languagechange",updateLanguage);
       updateLanguage();
@@ -243,6 +262,8 @@
         event.preventDefault();
         serverHoneypot.value=String(decoyHoneypot.value||"").trim();
 
+        amounts.forEach(parseAmount);
+        if (!form.reportValidity()) return;
         const hasProduct=productBoxes.some(function(box){return box.checked;});
         if(!hasProduct){
           event.preventDefault();
