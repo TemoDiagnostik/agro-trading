@@ -66,11 +66,15 @@
     const link = group.querySelector('.nav-dropdown-trigger');
     const trigger = group.querySelector('.nav-dropdown-toggle');
     const panel = group.querySelector('.nav-dropdown-panel');
+    // A mouse click can arrive just after pointerenter. It should confirm
+    // the hover preview, not immediately close the menu the visitor requested.
+    let hoverPreview = false;
     trigger.hidden = false;
     group.addEventListener('pointerenter', event => {
       if (!hoverMedia.matches || event.pointerType !== 'mouse') return;
       closeAll(group);
       setOpen(group, true);
+      hoverPreview = true;
     });
     group.addEventListener('pointerleave', event => {
       if (!hoverMedia.matches || event.pointerType !== 'mouse') return;
@@ -82,12 +86,15 @@
       }, 300));
     });
     trigger.addEventListener('click', event => {
-      const open = trigger.getAttribute('aria-expanded') !== 'true';
+      const keepPreview = hoverPreview && event.detail > 0 && hoverMedia.matches;
+      const open = keepPreview || trigger.getAttribute('aria-expanded') !== 'true';
+      hoverPreview = false;
       closeAll(group);
       setOpen(group, open);
     });
     function openWithKeyboard(event) {
       if (event.key !== 'ArrowDown') return;
+      hoverPreview = false;
       event.preventDefault();
       closeAll(group);
       setOpen(group, true);

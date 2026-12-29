@@ -42,11 +42,12 @@ LABELS = {
     'Breadcrumb': 'Ścieżka nawigacji', 'Product sections': 'Sekcje produktu',
     'Euro Agri Trading s.r.o. logo': 'Logo Euro Agri Trading s.r.o.',
     'Illustrative fertilizer material': 'Przykładowy surowiec nawozowy',
-    'Illustration of crushed phosphate materials in a bright storage setting': 'Ilustracja rozdrobnionego fosforytu w magazynie',
-    'Illustration of compound fertilizer granules in an open woven sack': 'Ilustracja granulowanego nawozu wieloskładnikowego w otwartym worku',
-    'Illustration of a gloved hand sampling white urea granules': 'Ilustracja pobierania próbki granulowanego mocznika',
-    'Illustration of fine water-soluble fertilizer crystals and a sampling scoop': 'Ilustracja kryształów nawozu rozpuszczalnego w wodzie i łopatki do pobierania próbek',
-    'Illustration of a plant leaf being examined in a bright agricultural laboratory': 'Ilustracja badania liścia w laboratorium rolniczym',
+    'Illustration of crushed phosphate rock at a bulk handling facility': 'Ilustracja – Rozdrobniona skała fosforanowa w terminalu przeładunkowym',
+    'Illustration of mineral fertilizer granules in a sampling scoop': 'Ilustracja – Granulki nawozu mineralnego na szufelce do pobierania próbek',
+    'Illustration of white granular urea at a filling station': 'Ilustracja – Biały mocznik granulowany na linii pakującej',
+    'Illustration of water-soluble fertilizer crystals in a sample tray': 'Ilustracja – Kryształy nawozu rozpuszczalnego w wodzie na tacce',
+    'Illustration of a micronutrient sample in an agronomy laboratory': 'Ilustracja – Próbka mikroelementów w laboratorium agronomicznym',
+    'Illustration of potassium chloride in bulk storage': 'Ilustracja – Chlorek potasu przechowywany luzem',
 }
 
 
