@@ -124,7 +124,7 @@ params={
 'urea':['grade','nitrogen','biuret','physical'],'mkp':['grade','phosphorus','potassium','soluble','chloride'], 'up':['grade','nitrogen','phosphorus','soluble','acidity'],
 'nop':['grade','nitrogen','potassium','soluble','chloride'],'magnesium':['grade','magnesium','nitrogen','soluble'],
 'iron':['grade','trace','chelate','soluble'],'zinc':['grade','trace','chelate','soluble']}
-images={'phosphates':'phosphate-materials-natural.webp','processed':'compound-fertilizer-natural.webp','nitrogen':'urea-granules-natural.webp','water-soluble':'water-soluble-natural.webp','micronutrients':'plant-nutrition-natural.webp'}
+images={'phosphates':'phosphate-rock.webp','processed':'mineral-granules.webp','nitrogen':'urea-production.webp','water-soluble':'soluble-crystals.webp','micronutrients':'micronutrient-lab.webp'}
 formula={'mkp':'KH₂PO₄','up':'CO(NH₂)₂ · H₃PO₄','dap':'(NH₄)₂HPO₄','urea':'CO(NH₂)₂','nop':'KNO₃','magnesium':'Mg(NO₃)₂ · 6H₂O'}
 formula.update({'dolomite':'CaMg(CO₃)₂','calcium-carbonate':'CaCO₃','phosphoric-acid':'H₃PO₄','potassium-chloride':'KCl'})
 params.update({
@@ -179,7 +179,7 @@ for p in cards:
  rows='<tr>'+t('scientificIdentity','td')+t('identity.'+id,'td')+'</tr>'
  rows+=''.join('<tr>'+t(k,'td')+t(k+'Text','td')+'</tr>' for k in ps)
  chem=f'<p class="detail-chem" dir="ltr">{formula[id]}</p>' if id in formula else ''
- picture=f'<figure class="detail-image"><img src="img/catalogue/{images[family]}" width="1536" height="1024" alt="Illustrative fertilizer material" decoding="async">{t("image","figcaption")}</figure>' if family in images else ''
+ picture=f'<figure class="detail-image"><img src="img/catalogue/{images[family]}" width="750" height="500" alt="Illustrative fertilizer material" decoding="async">{t("image","figcaption")}</figure>' if family in images else ''
  basis='rawBasis' if family=='raw-materials' else 'basis'
  packing='packingRaw' if family=='raw-materials' else 'packingText'
  cta_text, cta_url = 'ctaText', url
@@ -193,12 +193,12 @@ for p in cards:
   grade_document = f'<p>{pdf_link}</p>'
  content=f'''<body class="product-detail-page"><a class="skip-link" href="#main-content">Skip to content</a>{header}<main id="main-content">
 <section class="detail-hero"><div class="container"><nav class="detail-crumb" aria-label="Breadcrumb"><a href="products.html" data-i18n="nav.products">Products</a><span>/</span><a href="products.html#{family}" data-i18n="catalogue.family.{family}">{family_name}</a></nav>
-<div class="detail-hero-grid"><div><span class="eyebrow" data-i18n="catalogue.family.{family}">{family_name}</span>{heading}{chem}{product(p,'desc','p')}<a class="btn btn-primary" href="{url}">{t('quote')}</a></div><div class="detail-grade">{t('reference')}{product(p,'grade','strong','dir="ltr"')}</div></div></div></section>
+<div class="detail-hero-grid"><div><span class="eyebrow" data-i18n="catalogue.family.{family}">{family_name}</span>{heading}{chem}{product(p,'desc','p')}<a class="btn btn-primary" href="{url}"><span data-i18n="catalogue.cta.offer">Request a quote</span></a></div><div class="detail-grade">{t('reference')}{product(p,'grade','strong','dir="ltr"')}</div></div></div></section>
 {picture}
 <div class="container detail-body">{t(basis,'p','class="detail-summary"')}<nav class="detail-nav" aria-label="Product sections"><a href="#specification">{t('specs')}</a><a href="#applications">{t('uses')}</a><a href="#packing">{t('packing')}</a><a href="#documents">{t('documents')}</a></nav>
 <section id="specification">{t('specs','h2')}<table class="detail-specs"><thead><tr>{t('parameter','th','scope="col"')}{t('confirmation','th','scope="col"')}</tr></thead><tbody>{rows}</tbody></table></section>
 <div class="detail-columns"><section class="detail-panel" id="applications">{t('uses','h2')}{t('use.'+family,'p')}</section><section class="detail-panel" id="packing">{t('packing','h2')}{t(packing,'p')}</section></div>
-<section class="detail-documents" id="documents">{t('documents','h2')}{t('docsText','p')}{t('complianceText','p')}{grade_document}<a class="btn btn-outline" data-i18n="catalogue.cta.specs" href="{specs_url}">Request specifications</a></section><section class="detail-cta">{t(cta_text,'p')}<a class="btn btn-primary" href="{cta_url}">{t('quote')}</a></section></div></main>{footer}'''
+<section class="detail-documents" id="documents">{t('documents','h2')}{t('docsText','p')}{t('complianceText','p')}{grade_document}<a class="btn btn-outline" data-i18n="catalogue.cta.specs" href="{specs_url}">Request specifications</a></section><section class="detail-cta">{t(cta_text,'p')}<a class="btn btn-primary" href="{cta_url}"><span data-i18n="catalogue.cta.offer">Request a quote</span></a></section></div></main>{footer}'''
  write(path,h+content)
 sitemap = read('sitemap.xml')
 listed_urls = set(re.findall(r'<loc>([^<]+)</loc>', sitemap))
