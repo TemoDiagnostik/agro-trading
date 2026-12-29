@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Carbonato di calcio · % CaCO₃ ≠ % Ca ≠ % CaO · Purezza · Granulometria",
   "detail.identity.phosphoric-acid": "Acido fosforico · % H₃PO₄ ≠ % P₂O₅ · Purezza · F⁻ · Cadmio e impurità",
   "detail.identity.potassium-chloride": "Cloruro di potassio / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Additivi per fertilizzanti e antiagglomeranti · Composizione · Compatibilità con i concimi · Efficacia"
+  "detail.identity.fertilizer-additives": "Additivi per fertilizzanti e antiagglomeranti · Composizione · Compatibilità con i concimi · Efficacia",
+  "detail.nutrients": "Simboli degli elementi nutritivi",
+  "detail.gradeRange": "Intervallo di concentrazione"
 }

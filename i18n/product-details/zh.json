@@ -105,5 +105,7 @@
   "cp.nav": "商务合作",
   "detail.erpEnquiry": "Euro Agri Trading s.r.o. 总部位于捷克，接受 P₂O₅ 含量为 28% 的磷矿粉采购询价。请提供所需数量和目的港，以便我们向供应商核实供货情况、粉体粒径及散装运输方案。",
   "detail.erpGradesPdf": "磷矿石品位说明（英文 PDF）",
-  "detail.use.npk": "应根据作物需求和土壤检测结果选择氮、磷、钾的比例，并请农艺师确认施用量。"
+  "detail.use.npk": "应根据作物需求和土壤检测结果选择氮、磷、钾的比例，并请农艺师确认施用量。",
+  "detail.nutrients": "养分符号",
+  "detail.gradeRange": "含量范围"
 }

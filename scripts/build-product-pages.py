@@ -106,6 +106,8 @@ A = {key: technical_token.sub(lambda m: '\u2066'+m.group()+'\u2069', value) for 
 A['erpEnquiry'] = 'تستقبل شركة \u2066Euro Agri Trading s.r.o.\u2069، ومقرها التشيك، طلبات توريد مسحوق الفوسفات الصخري بتركيز \u206628% P₂O₅\u2069. أرسل الكمية المطلوبة وميناء الوصول لنتحقق مع الموردين من التوفر وحجم الحبيبات وخيارات الشحن السائب.'
 E.update({'ctaText':'Your enquiry includes the selected product and any specific grade shown. Please complete the remaining requirements.','use.npk':'Select the nitrogen, phosphorus and potassium balance to suit the crop and soil analysis. Confirm the application rate with an agronomist.'})
 A.update({'ctaText':'ينتقل اسم المنتج إلى النموذج مع الدرجة إن كانت محددة. استكمل متطلباتك قبل الإرسال.','use.npk':'تُختار نسب النيتروجين والفوسفور والبوتاسيوم وفق احتياجات المحصول وتحليل التربة. تُحدّد الجرعة بالتشاور مع مهندس زراعي.'})
+E.update({'nutrients':'Nutrient symbols','gradeRange':'Grade range'})
+A.update({'nutrients':'رموز العناصر الغذائية','gradeRange':'نطاق التركيز'})
 for lang,d in [('en',E),('ar',A)]:write('i18n/product-details/'+lang+'.json',json.dumps({**{'detail.'+k:v for k,v in d.items()},'cp.nav':json.loads(read('i18n/commercial-partnerships/'+lang+'.json'))['cp.nav']},ensure_ascii=False,indent=2)+'\n')
 # Other language selectors keep existing navigation and product translations;
 # retain the localized technical descriptions for each language.
@@ -143,6 +145,8 @@ for p in cards:
  id=p['id'];family=p['family'];path='product-'+id+'.html';url=html.escape(p['url']);name=html.escape(p['name'])
  family_name=html.escape(base_labels['catalogue.family.'+family])
  parts=urlsplit(p['url']);query=dict(parse_qsl(parts.query))
+ grade_label = ('nutrients' if id in {'magnesium','boron','copper','manganese','molybdenum'}
+                else 'gradeRange' if id=='erp' else 'reference' if 'rfqGrade' in query else 'specs')
  query['rfqRequest']='Product Specification Request'
  specs_url=html.escape(urlunsplit((parts.scheme,parts.netloc,parts.path,urlencode(query),parts.fragment)))
  heading = product(p, 'name', 'h1')
@@ -194,7 +198,7 @@ for p in cards:
   grade_document = f'<p>{pdf_link}</p>'
  content=f'''<body class="product-detail-page"><a class="skip-link" href="#main-content">Skip to content</a>{header}<main id="main-content">
 <section class="detail-hero"><div class="container"><nav class="detail-crumb" aria-label="Breadcrumb"><a href="products.html" data-i18n="nav.products">Products</a><span>/</span><a href="products.html#{family}" data-i18n="catalogue.family.{family}">{family_name}</a></nav>
-<div class="detail-hero-grid"><div><span class="eyebrow" data-i18n="catalogue.family.{family}">{family_name}</span>{heading}{chem}{product(p,'desc','p')}<a class="btn btn-primary" href="{url}"><span data-i18n="catalogue.cta.offer">Request a quote</span></a></div><div class="detail-grade">{t('reference')}{product(p,'grade','strong','dir="ltr"')}</div></div></div></section>
+<div class="detail-hero-grid"><div><span class="eyebrow" data-i18n="catalogue.family.{family}">{family_name}</span>{heading}{chem}{product(p,'desc','p')}<a class="btn btn-primary" href="{url}"><span data-i18n="catalogue.cta.offer">Request a quote</span></a></div><div class="detail-grade">{t(grade_label)}{product(p,'grade','strong','dir="ltr"')}</div></div></div></section>
 {picture}
 <div class="container detail-body">{t(basis,'p','class="detail-summary"')}<nav class="detail-nav" aria-label="Product sections"><a href="#specification">{t('specs')}</a><a href="#applications">{t('uses')}</a><a href="#packing">{t('packing')}</a><a href="#documents">{t('documents')}</a></nav>
 <section id="specification">{t('specs','h2')}<table class="detail-specs"><thead><tr>{t('parameter','th','scope="col"')}{t('confirmation','th','scope="col"')}</tr></thead><tbody>{rows}</tbody></table></section>

@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Калцијум-карбонат · % CaCO₃ ≠ % Ca ≠ % CaO · Čistoća · Veličina čestica",
   "detail.identity.phosphoric-acid": "Фосфорна киселина · % H₃PO₄ ≠ % P₂O₅ · Čistoća · F⁻ · Kadmijum i nečistoće",
   "detail.identity.potassium-chloride": "Калијум-хлорид / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Додаци за ђубрива и средства против згрудњавања · Sastav · Kompatibilnost sa đubrivima · Efikasnost"
+  "detail.identity.fertilizer-additives": "Додаци за ђубрива и средства против згрудњавања · Sastav · Kompatibilnost sa đubrivima · Efikasnost",
+  "detail.nutrients": "Simboli hranljivih elemenata",
+  "detail.gradeRange": "Raspon sadržaja"
 }

@@ -99,6 +99,17 @@ class TranslationCoverage(unittest.TestCase):
                 if query.get("rfqProduct") == ["Factory and product review"]:
                     self.assertEqual(query["rfqRequest"], ["Factory and product review"])
 
+    def test_grade_labels_distinguish_nutrients_and_ranges(self):
+        for product in dictionary('product-range.json'):
+            page = (ROOT / ('product-' + product['id'] + '.html')).read_text()
+            label = re.search(r'class="detail-grade"><span data-i18n="([^"]+)"', page)[1]
+            if product['id'] in ('boron','copper','manganese','molybdenum','magnesium'):
+                self.assertEqual(label, 'detail.nutrients')
+            elif product['id'] == 'erp':
+                self.assertEqual(label, 'detail.gradeRange')
+            else:
+                self.assertEqual(label, 'detail.reference' if 'rfqGrade' in product['url'] else 'detail.specs')
+
     def test_selectors_offer_all_languages(self):
         for page in ROOT.glob('*.html'):
             selector = re.search(r'<select[^>]*id="langSelect"[^>]*>(.*?)</select>', page.read_text(), re.S)

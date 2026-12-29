@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Kalcium-karbonát · % CaCO₃ ≠ % Ca ≠ % CaO · Tisztaság · Szemcseméret",
   "detail.identity.phosphoric-acid": "Foszforsav · % H₃PO₄ ≠ % P₂O₅ · Tisztaság · F⁻ · Kadmium és szennyezők",
   "detail.identity.potassium-chloride": "Kálium-klorid / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Műtrágya-adalékok és csomósodásgátlók · Összetétel · Műtrágyákkal való kompatibilitás · Hatásvizsgálat"
+  "detail.identity.fertilizer-additives": "Műtrágya-adalékok és csomósodásgátlók · Összetétel · Műtrágyákkal való kompatibilitás · Hatásvizsgálat",
+  "detail.nutrients": "Tápelemek vegyjelei",
+  "detail.gradeRange": "Hatóanyag-tartomány"
 }

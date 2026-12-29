@@ -105,5 +105,7 @@
   "detail.identity.calcium-carbonate": "Kalcijev karbonat · % CaCO₃ ≠ % Ca ≠ % CaO · Čistost · Velikost delcev",
   "detail.identity.phosphoric-acid": "Fosforna kislina · % H₃PO₄ ≠ % P₂O₅ · Čistost · F⁻ · Kadmij in nečistoče",
   "detail.identity.potassium-chloride": "Kalijev klorid / MOP · KCl · % KCl ≠ % K₂O · MOP ≠ NOP / SOP",
-  "detail.identity.fertilizer-additives": "Dodatki za gnojila in sredstva proti sprijemanju · Sestava · Združljivost z gnojili · Učinkovitost"
+  "detail.identity.fertilizer-additives": "Dodatki za gnojila in sredstva proti sprijemanju · Sestava · Združljivost z gnojili · Učinkovitost",
+  "detail.nutrients": "Simboli hranil",
+  "detail.gradeRange": "Razpon vsebnosti"
 }

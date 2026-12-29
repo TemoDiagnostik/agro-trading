@@ -105,5 +105,7 @@
   "detail.identity.potassium-chloride": "Potassium chloride, KCl, commonly muriate of potash (MOP) in fertilizer trade. K₂O equivalent is a nutrient reporting convention, not KCl purity. This material contains chloride by composition; it is not potassium nitrate (NOP) or potassium sulfate (SOP).",
   "detail.identity.fertilizer-additives": "Fertilizer additives and anti-caking agents are product-specific formulations, not a single chemical or nutrient grade. Define composition, carrier, compatible fertilizer, application conditions and measurable performance; no universal dosage or effectiveness is implied.",
   "cp.nav": "Commercial Partnerships",
-  "detail.use.npk": "Select the nitrogen, phosphorus and potassium balance to suit the crop and soil analysis. Confirm the application rate with an agronomist."
+  "detail.use.npk": "Select the nitrogen, phosphorus and potassium balance to suit the crop and soil analysis. Confirm the application rate with an agronomist.",
+  "detail.nutrients": "Nutrient symbols",
+  "detail.gradeRange": "Grade range"
 }
