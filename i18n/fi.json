@@ -338,7 +338,7 @@
   "legal.company.title": "Yhtiö",
   "legal.company.country": "Tšekin tasavalta",
   "legal.company.ico": "IČO: 24481912",
-  "legal.company.address": "Rekisteröity osoite: Malenovice č.ev. 48, 739 11 Malenovice, Tšekin tasavalta",
+  "legal.company.addressLabel": "Rekisteröity osoite:",
   "legal.contact.title": "Yhteystiedot",
   "legal.role.title": "Kaupallinen rooli",
   "legal.role.body": "Euro Agri Trading s.r.o. tarjoaa lannoitteiden hankinta- ja kaupan koordinointipalveluja. Sen kaupallinen rooli ja sopimusvastuut määritellään kullekin transaktiolle; sovitusta rakenteesta riippuen se voi toimia hankintakumppanina, esittelijänä, välittäjänä tai kaupan koordinoijana. Yhtiö voi myös koordinoida transaktioon liittyvää logistiikkaa riippumattomien palveluntarjoajien kautta. Viittaukset logistiikan tai kuljetusten koordinointiin tarkoittavat riippumattomien palveluntarjoajien kautta tapahtuvaa fasilitointia. Euro Agri Trading ei itse suorita kuljetusta, käytä kuorma-autoja tai aluksia eikä edusta kuljetuskalustoa tai varustamoa.",

@@ -61,7 +61,8 @@
     const useCatalogueTitle = family === 'all' && ['en', 'pl'].includes(document.documentElement.lang);
     document.title = useCatalogueTitle ? catalogueTitle : `${title} | Euro Agri Trading s.r.o.`;
     search.placeholder = dictionary['catalogue.filter.placeholder'] || 'e.g. MAP, 20-20-20, iron';
-    status.textContent = `${count} ${dictionary['catalogue.filter.count'] || 'products and formulations'}`;
+    const countLabel = dictionary['catalogue.filter.count'] || 'products and formulations';
+    status.textContent = `${countLabel[0].toLocaleUpperCase(document.documentElement.lang || 'en')}${countLabel.slice(1)} · ${count}`;
     empty.hidden = count > 0;
   }
 

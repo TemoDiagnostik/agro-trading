@@ -64,7 +64,7 @@ body.catalogue-home header .container.nav.nav-all-visible .navbar-nav a.active {
   body header .container.nav.nav-all-visible .lang-btn { border: 0; padding-inline: 4px; }
   body header .container.nav.nav-all-visible .navbar-nav {
     display: flex !important; width: 100% !important; max-width: none !important;
-    justify-content: space-between !important; align-items: center;
+    justify-content: space-evenly !important; align-items: center;
     flex-wrap: nowrap !important; gap: clamp(7px, .7vw, 15px) !important;
     margin: 0 !important; padding: 0 !important; overflow: visible !important;
   }
@@ -90,18 +90,6 @@ body.catalogue-home header .container.nav.nav-all-visible .navbar-nav a.active {
     height: 58px; box-sizing: border-box; padding-block: 8px !important;
     white-space: normal !important; text-wrap: balance; display: flex;
     align-items: center; justify-content: center;
-  }
-  body header .container.nav.nav-all-visible .navbar-nav > .nav-dropdown[data-label-length="long"] > a {
-    max-width: 12ch;
-  }
-}
-/* Russian labels need a little more room on narrow desktop screens. */
-@media (min-width: 1101px) and (max-width: 1280px) {
-  html[lang="ru"] body header .container.nav.nav-all-visible .navbar-nav {
-    gap: 4px !important;
-  }
-  html[lang="ru"] body header .container.nav.nav-all-visible .navbar-nav a {
-    font-size: 11px !important;
   }
 }
 /* Small screens use a menu button in that same row, never a second bar. */
@@ -205,6 +193,31 @@ body header .container.nav.nav-all-visible .nav-dropdown-panel .nav-overview-lin
 body header .container.nav.nav-all-visible .nav-dropdown-panel small { font-size: 11px; color: #6f5826; flex-shrink: 0; }
 body header .container.nav.nav-all-visible .nav-products-panel a { font-size: 12px !important; padding: 6px 5px !important; }
 body header .container.nav.nav-all-visible .nav-products-panel small { font-size: 10px; }
+/* Group related pages under About and Contact. Keep the primary section
+   visible when the current link is inside a closed disclosure. */
+body header .container.nav.nav-all-visible .nav-dropdown:has(.nav-dropdown-panel a.active) > a {
+  color: #147a4c;
+  box-shadow: inset 0 -2px var(--catalogue-gold, #b58c31);
+}
+body header .container.nav.nav-all-visible .nav-grouped-panel {
+  display: grid;
+  gap: 16px;
+}
+body header .container.nav.nav-all-visible .nav-grouped-panel ul { min-width: 0; overflow-wrap: anywhere; }
+body header .container.nav.nav-all-visible .nav-grouped-panel li:first-child a {
+  font-weight: 700;
+  border-bottom: 1px solid #e5d7b6;
+  border-radius: 0;
+  margin-bottom: 5px;
+}
+@media (min-width: 1101px) {
+  body header .container.nav.nav-all-visible .nav-grouped-panel {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 540px;
+  }
+  body header .container.nav.nav-all-visible .nav-grouped-panel.nav-contact-panel { width: 780px; }
+}
 @media (max-width: 1100px) {
   body header .container.nav.nav-all-visible .nav-dropdown { grid-template-columns: minmax(0, 1fr) 44px; }
   body header .container.nav.nav-all-visible .nav-dropdown-toggle { width: 44px; }
@@ -216,4 +229,19 @@ body header .container.nav.nav-all-visible .nav-products-panel small { font-size
   body header .container.nav.nav-all-visible .nav-product-groups { grid-template-columns: 1fr; gap: 18px; }
   body header .container.nav.nav-all-visible .nav-dropdown-panel a { padding: 10px 6px !important; font-size: 14px !important; }
   body header .container.nav.nav-all-visible .nav-products-panel a { font-size: 13px !important; }
+}
+/* With scripts disabled there is no mobile toggle. Keep the page links usable. */
+@media (max-width: 1100px) and (scripting: none) {
+  body header { position: static; }
+  body header .container.nav.nav-all-visible nav {
+    display: block !important;
+    position: static !important;
+    grid-column: 1 / -1 !important;
+    max-height: none;
+  }
+  body header .container.nav.nav-all-visible .navbar-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body header .container.nav.nav-all-visible .nav-dropdown { display: block; overflow-wrap: anywhere; }
 }

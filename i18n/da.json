@@ -338,7 +338,7 @@
   "legal.company.title": "Virksomhed",
   "legal.company.country": "Tjekkiet",
   "legal.company.ico": "IČO: 24481912",
-  "legal.company.address": "Registreret adresse: Malenovice č.ev. 48, 739 11 Malenovice, Tjekkiet",
+  "legal.company.addressLabel": "Registreret adresse:",
   "legal.contact.title": "Kontakt",
   "legal.role.title": "Kommerciel rolle",
   "legal.role.body": "Euro Agri Trading s.r.o. leverer tjenester inden for sourcing af gødning og handelskoordinering. Den kommercielle rolle og det kontraktlige ansvar fastlægges for hver transaktion; afhængigt af den aftalte struktur kan virksomheden fungere som sourcingpartner, introducer, mellemmand eller handelskoordinator. Virksomheden kan også koordinere transaktionsrelateret logistik gennem uafhængige leverandører. Henvisninger til logistik- eller transportkoordinering beskriver facilitering gennem uafhængige leverandører. Euro Agri Trading udfører ikke selv transport, driver ikke lastbiler eller skibe og repræsenterer ikke en transportflåde eller rederi.",

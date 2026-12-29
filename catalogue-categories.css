@@ -3,13 +3,13 @@
   background: #f8f6f0; border-block: 1px solid #d0c9bb;
 }
 .catalogue-category-nav ul {
-  display: grid; grid-template-columns: .75fr 1fr 1.35fr 1fr 1.15fr 1.35fr;
+  display: grid; grid-template-columns: .8fr 1fr 1.32fr 1fr 1.15fr 1.3fr 1.3fr;
   gap: 4px; list-style: none; margin: 0; padding: 12px 0;
 }
 .catalogue-category-nav li { min-width: 0; }
 .catalogue-category-nav a {
   display: flex; align-items: center; justify-content: center; height: 100%;
-  min-height: 55px; padding: 10px 12px; border: 1px solid transparent;
+  min-height: 55px; padding: 9px 5px; overflow-wrap: anywhere; hyphens: auto; border: 1px solid transparent;
   border-bottom: 2px solid transparent; border-radius: 3px 3px 0 0;
   color: #40584c; font-size: 13px; line-height: 1.45; font-weight: 600;
   text-align: center; text-decoration: none;
@@ -52,12 +52,13 @@
 .catalogue-products > .skip-link:focus { top: 10px; left: 10px; z-index: 3000; transform: none; }
 @media (max-width: 1000px) {
   .catalogue-category-nav ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
-  .catalogue-category-nav a { min-height: 50px; }
+  .catalogue-category-nav li:first-child { grid-column: 1 / -1; }
+  .catalogue-category-nav a { min-height: 44px; }
   .all-products-gallery > a figure { height: 190px; }
 }
 @media (max-width: 768px) {
   .catalogue-category-nav ul { padding-block: 10px; gap: 4px; }
-  .catalogue-category-nav a { padding: 8px 6px; font-size: 11px; min-height: 52px; }
+  .catalogue-category-nav a { padding: 8px 6px; font-size: 12px; min-height: 44px; }
   .catalogue-products[data-view=family] .range-tools {
     grid-template-columns: 1fr; gap: 12px;
   }
@@ -65,5 +66,9 @@
   .catalogue-products[data-view=family] .product-family-heading img { height: 145px; order: 0; }
   .catalogue-products[data-view=family] .product-family-heading h2 { font-size: 30px; }
   .all-products-gallery > a figure { height: 180px; }
-  .all-products-gallery > a:last-child { grid-column: 1 / -1; }
+
+}
+
+@media (max-width: 600px) {
+  .catalogue-category-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
