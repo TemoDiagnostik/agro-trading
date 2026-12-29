@@ -1,0 +1,98 @@
+/* The family links are the product directory on the home page. */
+.catalogue-home :is(.home-products, #logistics, .home-execution, .home-about, .publications, .home-routes, #contact) {
+  padding-block: clamp(32px, 4vw, 58px);
+}
+.home-products .section-heading, .publications .section-heading { margin-bottom: 24px; }
+.home-products .family-grid .family-image { height: auto; aspect-ratio: 2 / 1; }
+.home-products .family-copy {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 18px 20px; gap: 12px;
+}
+.home-products .family-copy h3 { margin: 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.24; }
+.home-products .family-copy::after, .home-route-link::after {
+  content: ''; width: 8px; height: 8px; border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor; flex-shrink: 0; transform: rotate(45deg); color: var(--gold);
+}
+[dir=rtl] :is(.family-copy, .home-route-link)::after { transform: rotate(-45deg); }
+.home-products .home-product-note { margin: 14px 0; }
+.catalogue-home :is(a, summary):focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 3px;
+}
+.topic { border-block-start: 1px solid var(--line); color: var(--forest); }
+.topic > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 52px; padding-block: 14px; cursor: pointer; list-style: none;
+  font: 600 16px/1.45 Arial, sans-serif;
+}
+[dir=rtl] .topic > summary { font-family: Tajawal, Arial, sans-serif; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::after {
+  flex: 0 0 18px; text-align: center; font-size: 22px; line-height: 1;
+  content: '+'; color: var(--gold); font-weight: 400;
+}
+.topic[open] > summary::after { content: '−'; }
+.topic > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.topic p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.specialty-topic { margin-block-start: 24px; border-block-end: 1px solid var(--line); }
+.specialty-topic .formula-links, .home-farms .topic[open] { padding-block-end: 20px; }
+.freight-options {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; margin-block-start: 24px;
+}
+.freight-option img {
+  display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; object-position: center 62%;
+}
+.freight-option .topic { border-block-start: 3px solid var(--catalogue-gold); }
+.freight-option .topic > summary { font-size: 15px; }
+#logistics { border-block-start: 1px solid var(--line); }
+#logistics .logistics-disclaimer { margin: 4px 0 0; padding-block-start: 14px; font-size: 12px; }
+.home-execution .execution-flow { margin: 24px 0 12px; counter-reset: step; }
+.execution-flow li { counter-increment: step; }
+.execution-flow li::before {
+  content: counter(step, decimal-leading-zero); display: block;
+  color: #825c17; font-size: 12px; font-weight: bold; margin-bottom: 6px;
+}
+.topic .home-control-grid { padding-block: 0 20px; border-top: 0; }
+.topic .home-commercial-structure { margin: 0 0 15px; padding: 20px; }
+.home-about .container { max-width: 1000px; }
+.home-about .muted { margin-bottom: 0; }
+.publications .publication img { width: clamp(96px,10vw,145px); }
+.publications .publication h3 { font-size: clamp(20px,2vw,25px); }
+.home-farms { background: var(--soft); }
+.home-farms .topic { padding-block: 6px; }
+.home-routes h2 { font-size: clamp(26px,2.4vw,34px); }
+.home-routes .home-route-grid { gap: 14px; }
+.home-routes .home-route-link {
+  display: flex; justify-content: space-between; gap: 14px; align-items: center; margin: 0;
+  border-block: 1px solid var(--line); font-size: 15px; padding: 18px 10px;
+  text-decoration: none; line-height: 1.45; overflow-wrap: anywhere;
+}
+.home-route-link:hover { background: var(--soft); }
+.catalogue-home #contact { padding-block-start: 0; }
+#contact .info-section { margin-block-end: 36px; }
+@media (max-width: 768px) {
+  .home-products .family-grid { gap: 14px; }
+  .home-products .family-copy { padding: 13px 15px; }
+  .home-products .family-copy h3 { font-size: 18px; }
+  .freight-options { grid-template-columns: 1fr; gap: 0; margin-top: 16px; }
+  .freight-option img { display: none; }
+  .freight-option:first-child img { display: block; aspect-ratio: 2 / 1; }
+  .freight-option:not(:first-child) .topic { border-top: 1px solid var(--line); }
+  .home-execution .execution-flow { grid-template-columns: 1fr; gap: 0; }
+  .home-execution .execution-flow li { display: flex; align-items: baseline; gap: 15px; padding: 11px 0; }
+  .execution-flow li::before { margin: 0; }
+  .home-routes .home-route-grid { gap: 0; grid-template-columns: 1fr; }
+  .home-routes .home-route-link { padding: 14px 4px; }
+  .home-route-link + .home-route-link { border-block-start: 0; }
+  .publications .publication { padding: 14px; }
+}
+@media (max-width: 600px) {
+  .home-products .family-card { display: grid; grid-template-columns: 31% minmax(0,1fr); }
+  .home-products .family-grid .family-image { min-height: 98px; height: 100%; aspect-ratio: auto; }
+  .home-products .family-image img { display: block; min-width: 0; }
+  .home-products .family-copy { gap: 8px; }
+  .home-products .family-copy h3 { font-size: clamp(16px,4.6vw,20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .home-products .family-card:hover img { transform: none; }
+}

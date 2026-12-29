@@ -6,7 +6,12 @@
   const sections = links
     .filter(link => link.dataset.homeSection)
     .map(link => ({ link, section: document.getElementById(link.dataset.homeSection) }))
-    .filter(item => item.section);
+    .filter(item => item.section)
+    // The menu groups related links, while reading follows document order.
+    .sort((a, b) => {
+      if (a.section === b.section) return 0;
+      return a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
 
   if (!sections.length) return;
 
@@ -59,4 +64,18 @@
   }
   if (document.fonts) document.fonts.ready.then(scheduleUpdate);
   scheduleUpdate();
+})();
+
+// Deep links from the header and bookmarked URLs should reveal the requested detail.
+(() => {
+  function revealTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.topic')) target.open = true;
+  }
+  revealTopic();
+  window.addEventListener('hashchange', revealTopic);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && link.hash && link.hash === location.hash && link.pathname === location.pathname) revealTopic();
+  });
 })();

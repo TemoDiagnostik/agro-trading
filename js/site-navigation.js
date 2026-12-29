@@ -1,6 +1,30 @@
 (function () {
   'use strict';
-  const groups = Array.from(document.querySelectorAll('header [data-nav-dropdown]'));
+  const menu = document.querySelector('header .navbar-nav');
+  if (!menu) return;
+
+  // Keep the original links and their translation/section attributes. Each
+  // secondary list begins with a link back to the same landing section.
+  function groupUnder(parent, ...children) {
+    const panel = menu.querySelector(`[data-nav-dropdown="${parent}"] .nav-dropdown-panel`);
+    if (!panel) return;
+    for (const name of children) {
+      const source = menu.querySelector(`[data-nav-dropdown="${name}"]`);
+      const link = source?.querySelector('.nav-dropdown-trigger');
+      const list = source?.querySelector('.nav-section-list');
+      const overview = list?.querySelector('li:first-child a');
+      if (!link || !overview) continue;
+      link.classList.remove('nav-dropdown-trigger');
+      overview.replaceWith(link);
+      panel.append(list);
+      panel.classList.add('nav-grouped-panel');
+      source.remove();
+    }
+  }
+  groupUnder('about', 'how');
+  groupUnder('contact', 'suppliers', 'partnerships');
+
+  const groups = Array.from(menu.querySelectorAll('[data-nav-dropdown]'));
   if (!groups.length) return;
   const hoverMedia = window.matchMedia('(min-width: 1101px) and (any-hover: hover) and (any-pointer: fine)');
   const closeTimers = new Map();
@@ -35,21 +59,8 @@
     groups.forEach(group => { if (group !== except) setOpen(group, false); });
   }
 
-  // Group the translated labels in DOM order, so keyboard and visual order agree.
-  const menu = groups[0].parentElement;
-  function arrangeLabels() {
-    closeAll();
-    const short = [], long = [];
-    groups.forEach(group => {
-      const label = group.querySelector('.nav-dropdown-trigger').textContent.trim();
-      const isLong = /\s/.test(label);
-      group.dataset.labelLength = isLong ? 'long' : 'short';
-      (isLong ? long : short).push(group);
-    });
-    menu.append(...short, ...long);
-  }
-  arrangeLabels();
-  document.addEventListener('euroagri:languagechange', arrangeLabels);
+  // Translated labels never change keyboard or visual order.
+  document.addEventListener('euroagri:languagechange', () => closeAll());
 
   groups.forEach(group => {
     const link = group.querySelector('.nav-dropdown-trigger');
