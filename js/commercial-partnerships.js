@@ -115,7 +115,7 @@
 
     const honeypot = form.elements.namedItem('Website Confirmation');
     if (honeypot && honeypot.value) {
-      showStatus('success', dictionaryValue('successMessage', 'Your email application is ready. Review it and press Send in your email app.'));
+      showStatus('error', dictionaryValue('errorMessage', 'Receipt could not be confirmed.'));
       return;
     }
 

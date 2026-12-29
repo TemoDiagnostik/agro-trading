@@ -160,7 +160,9 @@
       const key = element.getAttribute('data-i18n');
 
       if (key && dictionary[key] != null) {
-        element.textContent = dictionary[key];
+        element.textContent = key === 'footer.legal.rights'
+          ? dictionary[key].replace(/\b20\d\d\b/, String(new Date().getFullYear()))
+          : dictionary[key];
       }
     });
 
@@ -193,7 +195,7 @@
     if (titleKey && dictionary[titleKey] != null) {
       document.title = dictionary[titleKey];
     }
-    const gradedHeading = document.querySelector('h1[data-product-grade-heading]');
+    const gradedHeading = document.querySelector('.detail-hero h1, h1[data-product-grade-heading]');
     if (gradedHeading) {
       document.title = gradedHeading.textContent.trim() + ' | Euro Agri Trading';
       document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(meta => {

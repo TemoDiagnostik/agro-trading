@@ -108,13 +108,13 @@
   <link rel="stylesheet" href="catalogue-photography.css?v=20260918.8">
   <link rel="stylesheet" href="catalogue-categories.css?v=20260918.6">
   <link rel="stylesheet" href="site-palette.css?v=20260918.10">
-<link rel="stylesheet" href="catalogue-identity.css?v=20261031.1">
+<link rel="stylesheet" href="catalogue-identity.css?v=20261229.6">
   <link rel="stylesheet" href="home-layout.css?v=20261229.1">
   <link rel="stylesheet" href="buyer-enquiry.css?v=20261229.3">
 </head>
 	
 	<body class="home-page catalogue-home">
-<a class="skip-link" href="#home">Skip to content</a>
+<a class="skip-link" data-i18n="ui.skip" href="#home">Skip to content</a>
 
 		<!-- قسم الرأس (الهيدر) -->
 <header>
@@ -193,7 +193,7 @@
   <img src="img/hero-port-desktop.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
  </picture>
  <div class="container">
-  <div class="port-hero-copy"><span class="eyebrow">EUROPEAN UNION / CZECH REPUBLIC</span>
+  <div class="port-hero-copy"><span class="eyebrow" data-i18n="catalogue.hero.eyebrow">EUROPEAN UNION / CZECH REPUBLIC</span>
    <h1 id="home-title" data-i18n="hero.title">EU-Based Fertilizer Sourcing &amp; Trade Coordination</h1>
    <p class="port-hero-lead" data-i18n="catalogue.hero.lead">Connecting professional buyers with multi-origin fertilizer supply. From the right specification to documentation, inspection and delivery coordination.</p>
    <p class="port-hero-range" data-i18n="catalogue.hero.range">Phosphate materials · Granular fertilizers · Water-soluble nutrition · Micronutrients</p>
@@ -281,10 +281,10 @@
   <div class="container">
     <h2 data-i18n="how.title">How We Work</h2>
 
-    <p class="muted" data-i18n="how.lead">From your enquiry to delivery, we assess supply availability and commercial feasibility first, then deepen verification as the transaction progresses.</p>
+    <p class="muted" data-i18n="how.lead">We review the buyer, purchase requirements and commercial feasibility before checking availability with suppliers.</p>
 
     <ol class="execution-flow">
-      <li><span data-i18n="how.step1">Request &amp; Specification</span></li>
+      <li><span data-i18n="how.step1">Buyer and enquiry review</span></li>
       <li><span data-i18n="how.step2">Availability &amp; Feasibility</span></li>
       <li><span data-i18n="how.step3">Supplier &amp; Document Checks</span></li>
       <li><span data-i18n="how.step4">Commercial &amp; Payment Terms</span></li>
@@ -295,7 +295,7 @@
       <summary data-i18n="how.step3">Supplier &amp; Document Checks</summary>
       <div class="home-control-grid">
       <article>
-        <p data-i18n="how.p1">Current availability, quantity, commercial basis and delivery feasibility are assessed first</p>
+        <p data-i18n="how.p1">We confirm the product, quantity, delivery and payment requirements before contacting suppliers.</p>
       </article>
       <article>
         <p data-i18n="how.p2">Counterparty, product and payment verification are expanded as the transaction advances</p>
@@ -357,7 +357,7 @@
 <section class="home-farms"><div class="container">
   <details class="topic" id="farm-procurement">
     <summary data-i18n="farm.title">Fertilizer procurement for commercial farms</summary>
-    <p data-i18n="farm.text" >Commercial farms and grower groups can submit a purchasing requirement with product, quantity, delivery location and season. Where useful, add the crop, cultivated area and irrigation method. Technical recommendations require the relevant soil, water and crop information.</p><a class="btn btn-outline" href="index.html?rfqProduct=Commercial+farm+purchasing+enquiry&amp;rfqRequest=Buyer+Commercial+RFQ&amp;rfqTechnical=Commercial+farm+purchasing+enquiry.+Please+add+crop%2C+area+and+irrigation+method+if+relevant%3B+include+product%2C+quantity%2C+destination+and+delivery+season+in+the+fields+below.#contactFormBox" data-i18n="farm.button">Submit a farm purchasing requirement</a>
+    <p data-i18n="farm.text" >Commercial farms and grower groups can submit a purchasing requirement with product, quantity, delivery location and season. Where useful, add the crop, cultivated area and irrigation method. Technical recommendations require the relevant soil, water and crop information.</p><a class="btn btn-outline" href="index.html?rfqProduct=Commercial+farm+purchasing+enquiry&amp;rfqRequest=Buyer+Commercial+RFQ#contactFormBox" data-i18n="farm.button">Submit a farm purchasing requirement</a>
   </details>
 </div></section>
 <section id="commercial-paths" class="home-routes" aria-labelledby="commercial-paths-title">
@@ -380,16 +380,16 @@
 					
 					<div class="contact-details-block">
   <strong data-i18n="site.company">Euro Agri Trading s.r.o.</strong><br>
-<span class="muted">EU-Based Fertilizer Sourcing &amp; Trade Coordination</span><br><br>
+<span class="muted" data-i18n="hero.title">EU-Based Fertilizer Sourcing &amp; Trade Coordination</span><br><br>
   <!-- Address (with icon) -->
   <div class="contact-line">
     <svg class="icon icon-loc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M12 2c-3.87 0-7 3.13-7 7 0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
     </svg>
 
-    <span class="kbd">Frýdlant n. Ostravicí</span> <span class="muted">•</span>
+    <span class="kbd">Malenovice</span> <span class="muted">•</span>
     <span class="kbd">739 11</span> <span class="muted">•</span>
-    <span class="kbd">Czech Republic</span>
+    <span class="kbd" data-i18n="ui.country">Czech Republic</span>
   </div>
 
   <!-- IČO / DIČ (with IČO icon + verification link) -->
@@ -483,7 +483,7 @@
         novalidate>
     <input type="hidden" name="formType" value="buyer-rfq">
     <input type="hidden" name="Source Page" value="https://euroagritrading.eu/#contactFormBox">
-    <input type="hidden" name="Form Version" value="20261229-1">
+    <input type="hidden" name="Form Version" value="20261229-2">
     <input type="hidden" id="rfqLanguage" name="Language" value="en">
     <input type="hidden" id="rfqStartedAt" name="Form Started At" value="">
     <input type="hidden" id="rfqSelectedContext" name="Selected Formulation or Product Context" value="">
@@ -498,10 +498,12 @@
         <select id="rfqRequestType" name="Request Type" aria-controls="rfqFields">
           <option value="Buyer Commercial RFQ" data-i18n="catalogue.cta.offer">Request a quote</option>
           <option value="Product Specification Request" data-i18n="catalogue.cta.specs">Request specifications</option>
+          <option value="Factory and product review" data-i18n="review.title">Factory capability and product conformity review</option>
           <option value="Shipment Documentation Request" data-i18n="cert.request">Request Shipment-Specific Documents</option>
         </select>
       </label>
     </div>
+    <p id="rfqContext" class="buyer-rfq-direct-note" aria-live="polite" hidden></p>
     <div id="rfqFields" class="buyer-rfq-grid">
       <label class="buyer-rfq-field">
         <span><span data-i18n="rfq.company">Legal company name</span> <b aria-hidden="true">*</b></span>
@@ -641,7 +643,7 @@
         </select>
       </label>
       <label class="buyer-rfq-field buyer-rfq-wide" data-when="paymentDetail" hidden>
-        <span><span data-i18n="rfq.otherPayment">Payment details (optional)</span></span>
+        <span><span data-i18n="rfq.otherPayment">Payment terms only (no bank details)</span></span>
         <input id="rfqPaymentDetail" type="text" name="Payment Details" maxlength="170" disabled>
       </label>
       <label class="buyer-rfq-field buyer-rfq-wide">
@@ -686,24 +688,23 @@
   <div class="footer-links">
     <a href="commercial-partnerships.html" data-i18n="cp.nav">Commercial Partnerships</a>
     <span>|</span>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy.html" data-i18n="ui.privacy">Privacy Policy</a>
     <span>|</span>
-    <a href="terms.html">Terms of Use</a>
+    <a href="terms.html" data-i18n="ui.terms">Terms of Use</a>
     <span>|</span>
-    <a href="legal.html">Legal Notice</a>
+    <a href="legal.html" data-i18n="ui.legal">Legal Notice</a>
     <span aria-hidden="true">|</span>
+    <button id="cookieSettings" type="button" class="cookie-settings" data-i18n="ui.cookies">Cookie settings</button>
   </div>
 
   <div class="footer-company">
-  © <span id="currentYear">2026</span> Euro Agri Trading s.r.o. — All rights reserved.<br>
-  Registered in Czech Republic | IČO: 244 81 912 | DIČ: CZ244 81 912<br>
-  Applicable regulatory and documentation requirements are assessed according to product, origin, destination and transaction structure.
+  <span data-i18n="footer.legal.rights">© 2026 Euro Agri Trading s.r.o. — All rights reserved.</span><br>
+  <span data-i18n="footer.legal.reg">Registered in Czech Republic | IČO: 244 81 912 | DIČ: CZ244 81 912</span><br>
+  <span data-i18n="footer.legal.framework">Applicable regulatory and documentation requirements are assessed according to product, origin, destination and transaction structure.</span>
 </div>
 </div>
 
-<script>
-  document.getElementById('currentYear').textContent = new Date().getFullYear();
-</script>
+
 
 		<!-- Page utilities -->
 		<script type="module">
@@ -725,9 +726,9 @@
 		</script>
 
 <!-- Shared i18n and language selector -->
-<script src="js/i18n.js?v=20261101.1"></script>
+<script src="js/i18n.js?v=20261229.6"></script>
 <script src="js/form-receipt.js?v=20261031.1"></script>
-<script src="js/buyer-rfq.js?v=20261229.3"></script>
+<script src="js/buyer-rfq.js?v=20261229.6"></script>
 <script src="js/home-navigation.js?v=20261229.1" defer></script>
 
 		<!-- JSON-LD (محفوظ كما هو) -->
@@ -742,7 +743,7 @@
   "address": {
     "@type": "PostalAddress",
 
-    "addressLocality": "Frýdlant nad Ostravicí",
+    "addressLocality": "Malenovice",
     "postalCode": "739 11",
     "addressCountry": "CZ"
   },
@@ -770,7 +771,7 @@
 </script>
 
 		<!-- Cookie / Analytics Consent Banner -->
-<div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent">
+<div id="cookieBanner" data-i18n-aria-label="consent.title" class="cookie-banner" role="region" aria-label="Cookie consent">
   <div class="cookie-inner">
     <div class="cookie-text">
       <strong><span data-i18n="consent.title">Analytics Cookies</span></strong>
@@ -795,7 +796,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!banner || !acceptBtn || !rejectBtn) return;
 
   const consentKey = 'eat_analytics_consent';
-  const savedConsent = localStorage.getItem(consentKey);
+  let savedConsent;
+  try { savedConsent = localStorage.getItem(consentKey); } catch {}
+  document.getElementById('cookieSettings')?.addEventListener('click', () => {
+    banner.classList.add('is-visible');
+    rejectBtn.focus();
+  });
 
   function hideBanner(){
     banner.classList.remove('is-visible');
@@ -811,6 +817,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (savedConsent === 'accepted') {
+    window['ga-disable-G-6XRD7YWF4S'] = false;
     loadAnalytics();
     hideBanner();
   } else if (savedConsent === 'rejected') {
@@ -820,13 +827,15 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   acceptBtn.addEventListener('click', function () {
-    localStorage.setItem(consentKey, 'accepted');
+    try { localStorage.setItem(consentKey, 'accepted'); } catch {}
+    window['ga-disable-G-6XRD7YWF4S'] = false;
     loadAnalytics();
     hideBanner();
   });
 
   rejectBtn.addEventListener('click', function () {
-    localStorage.setItem(consentKey, 'rejected');
+    window['ga-disable-G-6XRD7YWF4S'] = true;
+    try { localStorage.setItem(consentKey, 'rejected'); } catch {}
     hideBanner();
   });
 });

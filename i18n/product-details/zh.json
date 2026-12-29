@@ -12,7 +12,7 @@
   "detail.packingText": "请告知首选包装及搬运要求。可用袋重、吨袋或散装方案、标识、最低订购量及交付时间在报价前与选定供货来源确认。",
   "detail.docsText": "按产品及目的地约定文件，包括技术数据表（TDS）、适用时的安全数据表（SDS），以及实际批次的分析证书（COA）。代表性分析将明确标注。经约定可协调独立服务商检验。",
   "detail.complianceText": "根据选定产品及供货路线评估适用的欧盟和目的地市场要求。作出 REACH 状态、CE 标志或任何其他合规声明前，须有相关产品文件支持。",
-  "detail.ctaText": "请发送数量、目的地、首选包装及交货时间。产品和品级将自动带入您的询价。",
+  "detail.ctaText": "所选产品及已明确的品级会自动带入表单。请补充其余要求。",
   "detail.grade": "品级与声明",
   "detail.gradeText": "请在供应商 TDS 中确认准确产品身份、养分下限及检测方法。批次 COA 应按约定限值报告结果。",
   "detail.phosphorus": "磷的形态与含量",
@@ -104,5 +104,6 @@
   "detail.identity.fertilizer-additives": "肥料添加剂及防结块剂属于具体产品配方，并非单一化学品或养分品级。须明确组成、载体、兼容肥料、施用条件及可测性能；不暗示通用剂量或效果。",
   "cp.nav": "商务合作",
   "detail.erpEnquiry": "Euro Agri Trading s.r.o. 总部位于捷克，接受 P₂O₅ 含量为 28% 的磷矿粉采购询价。请提供所需数量和目的港，以便我们向供应商核实供货情况、粉体粒径及散装运输方案。",
-  "detail.erpGradesPdf": "磷矿石品位说明（英文 PDF）"
+  "detail.erpGradesPdf": "磷矿石品位说明（英文 PDF）",
+  "detail.use.npk": "应根据作物需求和土壤检测结果选择氮、磷、钾的比例，并请农艺师确认施用量。"
 }

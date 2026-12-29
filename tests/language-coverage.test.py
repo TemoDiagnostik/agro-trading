@@ -1,11 +1,11 @@
-"""Check that Russian and Chinese never fall back to English on translated pages."""
+"""Check every active site locale and the reviewed Russian and Chinese formula references."""
 import json
 from pathlib import Path
 import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGES = ('ru', 'zh')
+LANGUAGES = tuple(sorted(file.stem for file in (ROOT / 'i18n').glob('??.json')))
 
 
 def dictionary(relative):
@@ -55,7 +55,7 @@ class TranslationCoverage(unittest.TestCase):
                       'mkp': ['0-52-34', 'KH₂PO₄', '52%', '34%'],
                       'magnesium': ['Mg(NO₃)₂·6H₂O', 'MgO'],
                       'iron': ['6%', 'EDDHA'], 'zinc': ['15%', 'EDTA']}
-        for language in LANGUAGES:
+        for language in ('ru', 'zh'):
             translated = dictionary(f'i18n/{language}.json')
             details = dictionary(f'i18n/product-details/{language}.json')
             for key, value in english.items():
@@ -70,7 +70,36 @@ class TranslationCoverage(unittest.TestCase):
                     for key, value in d.items():
                         self.assertIsNone(re.search(r'[\u4e00-\u9fff]', value), key)
 
-    def test_selectors_offer_both_languages(self):
+    def test_neutral_receipts_grades_and_translated_descriptions(self):
+        self.assertEqual(len(LANGUAGES), 24)
+        products = dictionary("product-range.json")
+        for lang in LANGUAGES:
+            strings = dictionary(f"i18n/{lang}.json")
+            details = dictionary(f"i18n/product-details/{lang}.json")
+            with self.subTest(lang=lang):
+                self.assertEqual(len({strings[f"catalogue.product.{p['id']}.desc"] for p in products}), 32)
+                self.assertEqual(len({details[f"detail.identity.{p['id']}"] for p in products}), 32)
+                self.assertNotIn("46", strings["catalogue.product.urea.name"])
+                for key in ("success", "sending", "confirmation.retain", "confirmation.reference", "privacyBefore", "directNote"):
+                    self.assertNotIn("RFQ", strings["rfq." + key].upper())
+                self.assertNotRegex(strings["footer.legal.reg"], r"CZ[0-9]{10}")
+                for key in ("ui.noReceipt", "ui.cookies", "supplier.invalidQuantity", "review.title"):
+                    self.assertTrue(strings[key].strip())
+
+    def test_no_placeholder_grades_or_prefilled_instructions(self):
+        from urllib.parse import parse_qs, urlsplit
+        import html
+        for page in ROOT.glob("*.html"):
+            for href in re.findall(r'href="([^"]*rfqRequest=[^"]*)"', page.read_text()):
+                query = parse_qs(urlsplit(html.unescape(href)).query)
+                self.assertNotIn("rfqTechnical", query)
+                if "rfqGrade" in query:
+                    self.assertRegex(query["rfqGrade"][0], r"[0-9]")
+                    self.assertNotIn("18-34%", query["rfqGrade"][0])
+                if query.get("rfqProduct") == ["Factory and product review"]:
+                    self.assertEqual(query["rfqRequest"], ["Factory and product review"])
+
+    def test_selectors_offer_all_languages(self):
         for page in ROOT.glob('*.html'):
             selector = re.search(r'<select[^>]*id="langSelect"[^>]*>(.*?)</select>', page.read_text(), re.S)
             if selector:
